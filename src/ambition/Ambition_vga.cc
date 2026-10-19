@@ -581,8 +581,8 @@ void displayLobbyChat(
     const auto message = messages[i];
 
     auto text = message.sender;
-    if (message.sender[0] == '<'
-      && message.contents[message.contents.length() - 1] == '>'
+    if (Remote::senderHasTimestamp(message.sender)
+      && Remote::messageIsPlayerNotification(message.sender, message.contents)
     ) {
       text += " ";
       text += _(message.contents.c_str());

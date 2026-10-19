@@ -28,6 +28,7 @@
 #include <string>
 
 class DynArray;
+class GetA;
 
 
 namespace _7kaaAmbitionInterface::Lobby {
@@ -53,6 +54,13 @@ std::string checksumMismatchMessage(
 bool configFlagsMatch(
   const unsigned int incomingClientFlags,
   const bool _7kaaCalculation
+);
+
+void detectMessageField(
+  GetA& _7kaaInputField,
+  const unsigned int keyCode,
+  DynArray& _7kaaMessageList,
+  long& refreshFlag
 );
 
 void displayChatMessages(

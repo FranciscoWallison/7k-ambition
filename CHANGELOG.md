@@ -15,6 +15,8 @@ speaking, considered to be the player's experience.
 - Show player status changes (joined, left, ready, etc.) messages in the
   multiplayer lobby chat.
 - Multiplayer lobby chat history is now sent to players joining the game.
+- Multiplayer lobby chat messages now show the time they were sent.  (Only from
+  Ambition clients—connected 7kaa clients will not send times.)
 
 ### Fixed
 

@@ -3999,6 +3999,9 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 		else if( !keyCode && (keyCode = messageField.detect()) != 0)		// keyCode may be non-zero if after mapIdField.detect()
 		{
 			mRefreshFlag |= MGOPTION_OUT_MESSAGE;
+
+			Ambition::Lobby::detectMessageField(messageField, keyCode, messageList, mRefreshFlag);
+
 			if(keyCode == KEY_RETURN && strlen(typingMsg.content) > 0)
 			{
 				// 'Receive' own message.
@@ -5444,6 +5447,9 @@ int Game::mp_select_load_option(char *fileName)
 		else if( (keyCode = messageField.detect()) != 0 )
 		{
 			mRefreshFlag |= MGOPTION_OUT_MESSAGE;
+
+			Ambition::Lobby::detectMessageField(messageField, keyCode, messageList, mRefreshFlag);
+
 			if(keyCode == KEY_RETURN && strlen(typingMsg.content) > 0)
 			{
 				// 'Receive' own message.

@@ -45,11 +45,20 @@ std::vector<LobbyChatMessage> decode7kaaMessageList(
   DynArray& _7kaaMessageList
 );
 
+bool messageIsPlayerNotification(
+  std::string_view sender,
+  std::string_view contents
+);
+
 } // namespace Ambition::Remote
 
 void printSyncError();
 
 namespace Remote {
+
+bool senderHasTimestamp(
+  std::string_view sender
+);
 
 void sendLobbyChatHistory(
   const int _7kaaPlayerId,

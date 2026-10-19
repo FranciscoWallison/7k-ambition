@@ -25,7 +25,9 @@
 
 #include "Ambition_remote.hh"
 
+#include <chrono>
 #include <cstdio>
+#include <format>
 
 #include "pragma_silence_7kaa_warnings.hh"
 #include "multiplayer.h"
@@ -104,6 +106,19 @@ std::vector<LobbyChatMessage> decode7kaaMessageList(
   return lobbyChatMessages;
 }
 
+bool messageIsPlayerNotification(
+  std::string_view sender,
+  std::string_view contents
+) {
+  return (
+    senderHasTimestamp(sender)
+    && sender.length() > 9
+    && sender[8] == '<'
+    && contents.length() > 0
+    && contents[contents.length() - 1] == '>'
+  );
+}
+
 } // namespace Ambition::Remote
 
 void printSyncError(
@@ -121,6 +136,22 @@ void printSyncError(
 }
 
 namespace Remote {
+
+bool senderHasTimestamp(
+  std::string_view sender
+) {
+  return (
+    sender.length() > 8
+    && sender[0] == '['
+    && sender[1] >= '0' && sender[1] <= '2'
+    && sender[2] >= '0' && sender[2] <= '9'
+    && sender[3] == ':'
+    && sender[4] >= '0' && sender[4] <= '5'
+    && sender[5] >= '0' && sender[5] <= '9'
+    && sender[6] == ']'
+    && sender[7] == ' '
+  );
+}
 
 void sendLobbyChatHistory(
   const int _7kaaPlayerId,
@@ -159,7 +190,14 @@ void sendLobbyChatMessage(
       }
     }
 
-    MpStructChatMsg message(from, substring);
+    const auto now = std::chrono::system_clock::now();
+    const std::chrono::hh_mm_ss utcTime{
+      now - std::chrono::floor<std::chrono::days>(now)
+    };
+    MpStructChatMsg message(
+      std::format("[{:%R}] {}", utcTime, from),
+      substring
+    );
 
     if (charactersSent + substring.length() < contents.length()) {
       message.content[substring.length() + 1] = SDLK_BACKSPACE;

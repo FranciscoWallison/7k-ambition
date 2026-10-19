@@ -31,7 +31,10 @@
 
 #include "ConfigAdv.h"
 #include "gettext.h"
+#include "KEY.h"
 #include "multiplayer.h"
+#include "OCONFIG.h"
+#include "OGETA.h"
 #include "OREMOTE.h"
 
 #include "Ambition_config.hh"
@@ -44,6 +47,8 @@
 namespace _7kaaAmbitionInterface::Lobby {
 
 constexpr auto REFRESH_MESSAGES_AREA = 0x1 << 1;
+constexpr auto REFRESH_MESSAGE_DRAFT_AREA = 0x1 << 2;
+
 const std::map<
   PlayerStatusTransition,
   std::string
@@ -114,6 +119,29 @@ bool configFlagsMatch(
     (incomingClientFlags & ~ConfigAdv::FLAG_CKSUM_REQ)
     == (config_adv.flags & ~ConfigAdv::FLAG_CKSUM_REQ)
   );
+}
+
+void detectMessageField(
+  GetA& _7kaaInputField,
+  const unsigned int keyCode,
+  DynArray& _7kaaMessageList,
+  long& refreshFlag
+) {
+  if (!Ambition::config.enhancementsAvailable()) {
+    return;
+  }
+
+  if(keyCode == KEY_RETURN && _7kaaInputField.input_field[0] != '\0') {
+    Ambition::Remote::sendLobbyChatMessage(
+      ::config.player_name,
+      _7kaaInputField.input_field,
+      _7kaaMessageList
+    );
+    refreshFlag |= REFRESH_MESSAGES_AREA;
+
+    _7kaaInputField.clear();
+    refreshFlag |= REFRESH_MESSAGE_DRAFT_AREA;
+  }
 }
 
 void displayChatMessages(
