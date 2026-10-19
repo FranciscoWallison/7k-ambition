@@ -47,6 +47,7 @@
 
 namespace _7kaaAmbitionInterface::Lobby {
 
+constexpr auto DRAFT_BUFFER_SIZE = 1024;
 constexpr auto REFRESH_MESSAGES_AREA = 0x1 << 1;
 constexpr auto REFRESH_MESSAGE_DRAFT_AREA = 0x1 << 2;
 
@@ -89,6 +90,8 @@ const std::map<
 
 Ambition::UserInterface::Scrollbar* messageScrollbar;
 std::vector<Ambition::Remote::LobbyChatMessage> chatMessages;
+char messageDraftBuffer[DRAFT_BUFFER_SIZE];
+
 std::map<
   unsigned int,
   std::string
@@ -197,6 +200,7 @@ void displayChatMessages(
 }
 
 void initialiseChatMessaging(
+  GetA& _7kaaInputField
 ) {
   if (!Ambition::config.enhancementsAvailable()) {
     return;
@@ -206,6 +210,19 @@ void initialiseChatMessaging(
   playerNames.clear();
 
   using namespace Ambition::UserInterface::Multiplayer::GameSetup;
+
+  constexpr auto NULL_TERMINATOR_SIZE = sizeof('\0');
+  _7kaaInputField.init(
+    Chat::DRAFT_TEXT_AREA.start.left,
+    Chat::DRAFT_TEXT_AREA.start.top,
+    Chat::DRAFT_TEXT_AREA.end.left,
+    messageDraftBuffer,
+    sizeof(messageDraftBuffer) - NULL_TERMINATOR_SIZE,
+    &Chat::FONT,
+    _7kaaInputField.align_flag,
+    _7kaaInputField.esc_key_flag,
+    _7kaaInputField.hide_flag
+  );
 
   constexpr auto INITIALLY_EMPTY = 0;
   messageScrollbar = &Ambition::UserInterface::createScrollbar(

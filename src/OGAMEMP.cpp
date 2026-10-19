@@ -2771,7 +2771,7 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 
 	InfoBox info_box;
 
-	Ambition::Lobby::initialiseChatMessaging();
+	Ambition::Lobby::initialiseChatMessaging(messageField);
 
 	// ###### begin Gilbert 24/10 #######//
 	vga_front.unlock_buf();

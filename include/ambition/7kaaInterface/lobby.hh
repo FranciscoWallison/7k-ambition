@@ -74,6 +74,7 @@ void displayChatMessages(
 );
 
 void initialiseChatMessaging(
+  GetA& _7kaaInputField
 );
 
 void removePlayerName(
