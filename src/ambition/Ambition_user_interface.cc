@@ -98,7 +98,30 @@ namespace GameSetup {
 
 namespace Chat {
 
-const Rectangle AREA = Rectangle::fromPixel({ 100, 134 }, { 600, 70 });
+constexpr auto PADDING = 9;
+constexpr auto SCROLL_MARGIN = 4;
+constexpr auto DRAFT_AREA_HEIGHT = 18;
+
+Font& FONT = font_san;
+
+const Rectangle AREA = Rectangle::fromPixel({ 90, 107 }, { 620, 105 });
+const Rectangle DRAFT_AREA
+  = AREA
+  .inner(PADDING)
+  .internal({ .height = DRAFT_AREA_HEIGHT });
+const Rectangle DRAFT_TEXT_AREA = DRAFT_AREA.inner({ .left = 65 });
+const Rectangle HISTORY_AREA
+  = AREA
+  .inner(PADDING)
+  .inner({ .top = static_cast<unsigned int>(DRAFT_AREA.height()) });
+const Rectangle HISTORY_TEXT_AREA = HISTORY_AREA.inner(
+  { .right = static_cast<unsigned int>(SCROLL_BUTTON_SIZE.width + SCROLL_MARGIN) }
+);
+const unsigned int HISTORY_TEXT_LINE_SPACING = 2;
+const Rectangle HISTORY_SCROLLBAR_AREA = HISTORY_AREA.internal(
+  { .width = SCROLL_BUTTON_SIZE.width },
+  Ambition::UserInterface::HorizontalAlignment::Right
+);
 
 } // namespace Multiplayer::GameSetup::Chat
 
@@ -740,6 +763,19 @@ int lineCount(
 
   assume(totalLines >= 0);
   return totalLines;
+}
+
+unsigned int linesOfTextWithin(
+  const Font& font,
+  const Rectangle& area,
+  const int lineSpacing
+) {
+  assume(lineSpacing >= 0);
+
+  return (
+    (area.height() + lineSpacing)
+    / (font.font_height + lineSpacing)
+  );
 }
 
 bool mouseCursorInArea(

@@ -236,7 +236,15 @@ namespace GameSetup {
 
 namespace Chat {
 
+extern Font& FONT;
+
 extern const Rectangle AREA;
+extern const Rectangle DRAFT_AREA;
+extern const Rectangle DRAFT_TEXT_AREA;
+extern const Rectangle HISTORY_AREA;
+extern const Rectangle HISTORY_TEXT_AREA;
+extern const unsigned int HISTORY_TEXT_LINE_SPACING;
+extern const Rectangle HISTORY_SCROLLBAR_AREA;
 
 } // namespace Multiplayer::GameSetup::Chat
 
@@ -611,6 +619,12 @@ int lineCount(
   Font& font,
   std::string_view text,
   const Rectangle area,
+  const int lineSpacing = 2
+);
+
+unsigned int linesOfTextWithin(
+  const Font& font,
+  const Rectangle& area,
   const int lineSpacing = 2
 );
 

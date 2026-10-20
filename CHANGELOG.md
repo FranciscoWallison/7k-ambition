@@ -12,6 +12,8 @@ speaking, considered to be the player's experience.
 
 ### Added
 
+- Multiplayer lobby chat history is now scrollable, keeping all message history
+  since joining.
 - Show player status changes (joined, left, ready, etc.) messages in the
   multiplayer lobby chat.
 - Multiplayer lobby chat history is now sent to players joining the game.

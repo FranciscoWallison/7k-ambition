@@ -187,7 +187,8 @@ void displayInnGuestLeavingSoonMark(
 namespace Vga {
 
 void displayLobbyChat(
-  const std::vector<Remote::LobbyChatMessage>& messages
+  const std::vector<Remote::LobbyChatMessage>& messages,
+  const int linesToSkip
 );
 
 } // namespace Ambition::Vga

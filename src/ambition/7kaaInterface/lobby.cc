@@ -40,6 +40,7 @@
 #include "Ambition_config.hh"
 #include "Ambition_error_handling.hh"
 #include "Ambition_remote.hh"
+#include "Ambition_user_interface.hh"
 #include "Ambition_vga.hh"
 #include "format.hh"
 
@@ -86,10 +87,16 @@ const std::map<
 };
 
 
+Ambition::UserInterface::Scrollbar* messageScrollbar;
+std::vector<Ambition::Remote::LobbyChatMessage> chatMessages;
 std::map<
   unsigned int,
   std::string
 > playerNames;
+
+
+void updateChatHistoryScrollbar(
+);
 
 
 std::string checksumMismatchMessage(
@@ -121,10 +128,29 @@ bool configFlagsMatch(
   );
 }
 
+void deinitialiseChatMessaging(
+) {
+  if (!Ambition::config.enhancementsAvailable()) {
+    return;
+  }
+
+  chatMessages.clear();
+  playerNames.clear();
+  Ambition::UserInterface::destroyScrollbar(*messageScrollbar);
+}
+
+bool detectChatMessaging(
+) {
+  if (!Ambition::config.enhancementsAvailable()) {
+    return false;
+  }
+
+  return Ambition::UserInterface::detectScrollbar(*messageScrollbar);
+}
+
 void detectMessageField(
   GetA& _7kaaInputField,
   const unsigned int keyCode,
-  DynArray& _7kaaMessageList,
   long& refreshFlag
 ) {
   if (!Ambition::config.enhancementsAvailable()) {
@@ -135,9 +161,11 @@ void detectMessageField(
     Ambition::Remote::sendLobbyChatMessage(
       ::config.player_name,
       _7kaaInputField.input_field,
-      _7kaaMessageList
+      BROADCAST_PID,
+      chatMessages
     );
     refreshFlag |= REFRESH_MESSAGES_AREA;
+    updateChatHistoryScrollbar();
 
     _7kaaInputField.clear();
     refreshFlag |= REFRESH_MESSAGE_DRAFT_AREA;
@@ -156,10 +184,40 @@ void displayChatMessages(
     return;
   }
 
+  Ambition::Remote::decode7kaaMessageList(_7kaaMessageList, chatMessages);
+  updateChatHistoryScrollbar();
+
   Ambition::Vga::displayLobbyChat(
-    Ambition::Remote::decode7kaaMessageList(_7kaaMessageList)
+    chatMessages,
+    Ambition::UserInterface::scrollbarPosition(*messageScrollbar)
   );
+  Ambition::UserInterface::displayScrollbar(*messageScrollbar);
+
   refreshFlag &= ~REFRESH_MESSAGES_AREA;
+}
+
+void initialiseChatMessaging(
+) {
+  if (!Ambition::config.enhancementsAvailable()) {
+    return;
+  }
+
+  chatMessages.clear();
+  playerNames.clear();
+
+  using namespace Ambition::UserInterface::Multiplayer::GameSetup;
+
+  constexpr auto INITIALLY_EMPTY = 0;
+  messageScrollbar = &Ambition::UserInterface::createScrollbar(
+    Chat::HISTORY_SCROLLBAR_AREA,
+    Chat::AREA,
+    Ambition::UserInterface::linesOfTextWithin(
+      Chat::FONT,
+      Chat::HISTORY_TEXT_AREA,
+      Chat::HISTORY_TEXT_LINE_SPACING
+    ),
+    INITIALLY_EMPTY
+  );
 }
 
 void removePlayerName(
@@ -169,8 +227,7 @@ void removePlayerName(
 }
 
 void sendChatHistory(
-  const int _7kaaPlayerId,
-  DynArray& _7kaaMessageList
+  unsigned const int _7kaaPlayerId
 ) {
   if (!Ambition::config.enhancementsAvailable()) {
     return;
@@ -180,13 +237,12 @@ void sendChatHistory(
     return;
   }
 
-  Ambition::Remote::sendLobbyChatHistory(_7kaaPlayerId, _7kaaMessageList);
+  Ambition::Remote::sendLobbyChatHistory(_7kaaPlayerId, chatMessages);
 }
 
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
   const unsigned int _7kaaPlayerId,
-  DynArray& _7kaaMessageList,
   long& refreshFlag
 ) {
   const auto nameIterator = playerNames.find(_7kaaPlayerId);
@@ -194,12 +250,11 @@ void sendPlayerNotification(
     = nameIterator != playerNames.cend()
     ? nameIterator->second
     : _("{unknown player}");
-  sendPlayerNotification(transition, name, _7kaaMessageList, refreshFlag);
+  sendPlayerNotification(transition, name, refreshFlag);
 }
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
   const std::string name,
-  DynArray& _7kaaMessageList,
   long& refreshFlag
 ) {
   if (!Ambition::config.enhancementsAvailable()) {
@@ -214,9 +269,12 @@ void sendPlayerNotification(
   Ambition::Remote::sendLobbyChatMessage(
     format("<%s", name.c_str()),
     PLAYER_STATUS_TRANSITION_MESSAGES.at(transition),
-    _7kaaMessageList
+    BROADCAST_PID,
+    chatMessages
   );
   refreshFlag |= REFRESH_MESSAGES_AREA;
+
+  updateChatHistoryScrollbar();
 }
 
 void setPlayerName(
@@ -236,6 +294,18 @@ std::string versionMismatchMessage(
   SDL_SetClipboardText(Ambition::DirectoryPath::config().string().c_str());
 
   return Ambition::Vga::versionMismatchExtraMessage();
+}
+
+/* Private functions. */
+
+void updateChatHistoryScrollbar(
+) {
+  using namespace Ambition::UserInterface::Multiplayer::GameSetup;
+
+  Ambition::UserInterface::updateScrollbar(
+    *messageScrollbar,
+    Ambition::Remote::messagesTotalLineCount(chatMessages)
+  );
 }
 
 } // namespace _7kaaAmbitionInterface::Lobby

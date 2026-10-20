@@ -2771,6 +2771,8 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 
 	InfoBox info_box;
 
+	Ambition::Lobby::initialiseChatMessaging();
+
 	// ###### begin Gilbert 24/10 #######//
 	vga_front.unlock_buf();
 	// ###### end Gilbert 24/10 #######//
@@ -3049,7 +3051,7 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 			{
 				// inform clients of player disconnection
 
-				Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Disconnected, from, messageList, mRefreshFlag);
+				Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Disconnected, from, mRefreshFlag);
 				Ambition::Lobby::removePlayerName(from);
 
 				MpStructPlayerDisconnect msgDisconnect(from);
@@ -3141,7 +3143,7 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 							MpStructRefuseNewPlayer msgRefuse(REFUSE_REASON_SKVER_MISMATCH);
 							mp_obj.send(from, &msgRefuse, sizeof(msgRefuse));
 
-							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedVersion, newPlayerMsg->name, messageList, mRefreshFlag);
+							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedVersion, newPlayerMsg->name, mRefreshFlag);
 
 							break;
 						}
@@ -3150,7 +3152,7 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 							MpStructRefuseNewPlayer msgRefuse(REFUSE_REASON_GAME_FULL);
 							mp_obj.send(from, &msgRefuse, sizeof(msgRefuse));
 
-							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedFull, newPlayerMsg->name, messageList, mRefreshFlag);
+							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedFull, newPlayerMsg->name, mRefreshFlag);
 
 							break;
 						}
@@ -3159,7 +3161,7 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 							MpStructRefuseNewPlayer msgRefuse(REFUSE_REASON_NOT_AUTHORIZED);
 							mp_obj.send(from, &msgRefuse, sizeof(msgRefuse));
 
-							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedAuthorisation, newPlayerMsg->name, messageList, mRefreshFlag);
+							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedAuthorisation, newPlayerMsg->name, mRefreshFlag);
 
 							break;
 						}
@@ -3244,9 +3246,9 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 								}
 							}
 
-							Ambition::Lobby::sendChatHistory(from, messageList);
+							Ambition::Lobby::sendChatHistory(from);
 							Ambition::Lobby::setPlayerName(from, newPlayerMsg->name);
-							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Connected, newPlayerMsg->name, messageList, mRefreshFlag);
+							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Connected, newPlayerMsg->name, mRefreshFlag);
 
 							MpStructVersionChecksum msgVerCksum(config_adv.checksum);
 							mp_obj.send(from, &msgVerCksum, sizeof(msgVerCksum));
@@ -3271,7 +3273,7 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 						MpStructRefuseNewPlayer msgRefuse(REFUSE_REASON_SAVEFILE_NOT_REQUIRED);
 						mp_obj.send(from, &msgRefuse, sizeof(msgRefuse));
 
-						Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedNoSaveFileRequired, ((MpStructLoadGameNewPlayer*)recvPtr)->name, messageList, mRefreshFlag);
+						Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedNoSaveFileRequired, ((MpStructLoadGameNewPlayer*)recvPtr)->name, mRefreshFlag);
 					}
 					break;
 				case MPMSG_ACCEPT_NEW_PLAYER:
@@ -3398,7 +3400,7 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 								playerReadyFlag[p] = 1;
 								mRefreshFlag |= MGOPTION_PLAYERS;
 
-								Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Ready, regPlayerId[p], messageList, mRefreshFlag);
+								Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Ready, regPlayerId[p], mRefreshFlag);
 							}
 						}
 					}
@@ -3412,7 +3414,7 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 								playerReadyFlag[p] = 0;
 								mRefreshFlag |= MGOPTION_PLAYERS;
 
-								Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Unready, regPlayerId[p], messageList, mRefreshFlag);
+								Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Unready, regPlayerId[p], mRefreshFlag);
 							}
 						}
 					}
@@ -4000,7 +4002,7 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 		{
 			mRefreshFlag |= MGOPTION_OUT_MESSAGE;
 
-			Ambition::Lobby::detectMessageField(messageField, keyCode, messageList, mRefreshFlag);
+			Ambition::Lobby::detectMessageField(messageField, keyCode, mRefreshFlag);
 
 			if(keyCode == KEY_RETURN && strlen(typingMsg.content) > 0)
 			{
@@ -4021,6 +4023,9 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 				messageField.clear();
 			}
 		}
+		if (Ambition::Lobby::detectChatMessaging()) {
+			mRefreshFlag |= MGOPTION_IN_MESSAGE;
+		}
 
 		// ####### begin Gilbert 24/10 #######//
 		vga_front.unlock_buf();
@@ -4030,6 +4035,8 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 			Ambition::Control::delayFrame(SDL_GetTicks64() + 100);
 		}
 	}
+
+	Ambition::Lobby::deinitialiseChatMessaging();
 
 	// ###### begin Gilbert 24/10 #######//
 	if( !vga_front.buf_locked )
@@ -4995,7 +5002,7 @@ int Game::mp_select_load_option(char *fileName)
 			{
 				// inform clients of player disconnection
 
-				Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Disconnected, from, messageList, mRefreshFlag);
+				Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Disconnected, from, mRefreshFlag);
 				Ambition::Lobby::removePlayerName(from);
 
 				MpStructPlayerDisconnect msgDisconnect(from);
@@ -5081,7 +5088,7 @@ int Game::mp_select_load_option(char *fileName)
 						MpStructRefuseNewPlayer msgRefuse(REFUSE_REASON_SAVEFILE_REQUIRED);
 						mp_obj.send(from, &msgRefuse, sizeof(msgRefuse));
 
-						Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedSaveFileRequired, ((MpStructLoadGameNewPlayer*)recvPtr)->name, messageList, mRefreshFlag);
+						Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedSaveFileRequired, ((MpStructLoadGameNewPlayer*)recvPtr)->name, mRefreshFlag);
 					}
 					break;
 				case MPMSG_LOAD_GAME_NEW_PLAYER:
@@ -5096,7 +5103,7 @@ int Game::mp_select_load_option(char *fileName)
 							MpStructRefuseNewPlayer msgRefuse(REFUSE_REASON_SKVER_MISMATCH);
 							mp_obj.send(from, &msgRefuse, sizeof(msgRefuse));
 
-							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedVersion, newPlayerMsg->name, messageList, mRefreshFlag);
+							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedVersion, newPlayerMsg->name, mRefreshFlag);
 
 							break;
 						}
@@ -5105,7 +5112,7 @@ int Game::mp_select_load_option(char *fileName)
 							MpStructRefuseNewPlayer msgRefuse(REFUSE_REASON_GAME_FULL);
 							mp_obj.send(from, &msgRefuse, sizeof(msgRefuse));
 
-							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedFull, newPlayerMsg->name, messageList, mRefreshFlag);
+							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedFull, newPlayerMsg->name, mRefreshFlag);
 
 							break;
 						}
@@ -5122,7 +5129,7 @@ int Game::mp_select_load_option(char *fileName)
 							MpStructRefuseNewPlayer msgRefuse(REFUSE_REASON_SAVEFILE_MISMATCH);
 							mp_obj.send(from, &msgRefuse, sizeof(msgRefuse));
 
-							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedSaveFileMismatch, newPlayerMsg->name, messageList, mRefreshFlag);
+							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedSaveFileMismatch, newPlayerMsg->name, mRefreshFlag);
 
 							break;
 						}
@@ -5131,7 +5138,7 @@ int Game::mp_select_load_option(char *fileName)
 							MpStructRefuseNewPlayer msgRefuse(REFUSE_REASON_NOT_AUTHORIZED);
 							mp_obj.send(from, &msgRefuse, sizeof(msgRefuse));
 
-							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedAuthorisation, newPlayerMsg->name, messageList, mRefreshFlag);
+							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::RefusedAuthorisation, newPlayerMsg->name, mRefreshFlag);
 
 							break;
 						}
@@ -5176,9 +5183,9 @@ int Game::mp_select_load_option(char *fileName)
 								}
 							}
 
-							Ambition::Lobby::sendChatHistory(from, messageList);
+							Ambition::Lobby::sendChatHistory(from);
 							Ambition::Lobby::setPlayerName(from, newPlayerMsg->name);
-							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Connected, newPlayerMsg->name, messageList, mRefreshFlag);
+							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Connected, newPlayerMsg->name, mRefreshFlag);
 
 							MpStructVersionChecksum msgVerCksum(config_adv.checksum);
 							mp_obj.send(from, &msgVerCksum, sizeof(msgVerCksum));
@@ -5225,7 +5232,7 @@ int Game::mp_select_load_option(char *fileName)
 								playerReadyFlag[p] = 1;
 								mRefreshFlag |= MGOPTION_PLAYERS;
 
-								Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Ready, regPlayerId[p], messageList, mRefreshFlag);
+								Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Ready, regPlayerId[p], mRefreshFlag);
 							}
 						}
 					}
@@ -5239,7 +5246,7 @@ int Game::mp_select_load_option(char *fileName)
 								playerReadyFlag[p] = 0;
 								mRefreshFlag |= MGOPTION_PLAYERS;
 
-								Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Unready, regPlayerId[p], messageList, mRefreshFlag);
+								Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Unready, regPlayerId[p], mRefreshFlag);
 							}
 						}
 					}
@@ -5448,7 +5455,7 @@ int Game::mp_select_load_option(char *fileName)
 		{
 			mRefreshFlag |= MGOPTION_OUT_MESSAGE;
 
-			Ambition::Lobby::detectMessageField(messageField, keyCode, messageList, mRefreshFlag);
+			Ambition::Lobby::detectMessageField(messageField, keyCode, mRefreshFlag);
 
 			if(keyCode == KEY_RETURN && strlen(typingMsg.content) > 0)
 			{
@@ -5468,6 +5475,9 @@ int Game::mp_select_load_option(char *fileName)
 			{
 				messageField.clear();
 			}
+		}
+		if (Ambition::Lobby::detectChatMessaging()) {
+			mRefreshFlag |= MGOPTION_IN_MESSAGE;
 		}
 
 		// ####### begin Gilbert 24/10 #######//

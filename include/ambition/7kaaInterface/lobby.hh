@@ -56,10 +56,15 @@ bool configFlagsMatch(
   const bool _7kaaCalculation
 );
 
+void deinitialiseChatMessaging(
+);
+
+bool detectChatMessaging(
+);
+
 void detectMessageField(
   GetA& _7kaaInputField,
   const unsigned int keyCode,
-  DynArray& _7kaaMessageList,
   long& refreshFlag
 );
 
@@ -68,25 +73,25 @@ void displayChatMessages(
   long& refreshFlag
 );
 
+void initialiseChatMessaging(
+);
+
 void removePlayerName(
   const unsigned int _7kaaPlayerId
 );
 
 void sendChatHistory(
-  const int _7kaaPlayerId,
-  DynArray& _7kaaMessageList
+  const unsigned int _7kaaPlayerId
 );
 
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
   const unsigned int _7kaaPlayerId,
-  DynArray& _7kaaMessageList,
   long& refreshFlag
 );
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
   const std::string name,
-  DynArray& _7kaaMessageList,
   long& refreshFlag
 );
 

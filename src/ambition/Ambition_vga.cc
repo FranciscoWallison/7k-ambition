@@ -572,14 +572,25 @@ void displayInnGuestLeavingSoonMark(
 namespace Vga {
 
 void displayLobbyChat(
-  const std::vector<Remote::LobbyChatMessage>& messages
+  const std::vector<Remote::LobbyChatMessage>& messages,
+  const int linesToSkip
 ) {
-  auto textArea = UserInterface::Multiplayer::GameSetup::Chat::AREA;
+  assume(linesToSkip >= 0);
+
+  using namespace UserInterface::Multiplayer::GameSetup;
+
+  auto textArea = Chat::HISTORY_TEXT_AREA;
   copyBackBufferToFront(textArea);
 
-  for (size_t i = 0; i < messages.size(); i++) {
-    const auto message = messages[i];
+  const auto linesThatFit = UserInterface::linesOfTextWithin(
+    Chat::FONT,
+    Chat::HISTORY_TEXT_AREA,
+    Chat::HISTORY_TEXT_LINE_SPACING
+  );
 
+  auto linesSkipped = 0;
+  auto linesPrinted = 0u;
+  for (const auto& message : messages) {
     auto text = message.sender;
     if (Remote::senderHasTimestamp(message.sender)) {
       text = std::format(
@@ -597,14 +608,36 @@ void displayLobbyChat(
       text += ": " + message.contents;
     }
 
-    UserInterface::printParagraph(font_san, text, textArea);
+    if (linesSkipped + static_cast<int>(message.lineCount) > linesToSkip) {
+      const auto skip = std::max(0, linesToSkip - linesSkipped);
+      UserInterface::printParagraph(
+        Chat::FONT,
+        text,
+        textArea,
+        Chat::HISTORY_TEXT_LINE_SPACING,
+        UserInterface::Clear::None,
+        UserInterface::HorizontalAlignment::Left,
+        UserInterface::VerticalAlignment::Top,
+        skip
+      );
 
-    textArea = UserInterface::Multiplayer::GameSetup::Chat::AREA.inner({
-      .top = static_cast<unsigned int>(
-        (font_san.next_text_y - font_san.font_height)
-        - UserInterface::Multiplayer::GameSetup::Chat::AREA.start.top
-      ),
-    });
+      assume(Chat::FONT.line_count - skip >= 0);
+      linesPrinted += Chat::FONT.line_count - skip;
+      if (linesPrinted >= linesThatFit) {
+        break;
+      }
+
+      textArea = Chat::HISTORY_TEXT_AREA.inner({
+        .top = static_cast<unsigned int>(
+          (Chat::FONT.next_text_y
+            - Chat::FONT.font_height
+            - Chat::HISTORY_TEXT_LINE_SPACING
+          ) - Chat::HISTORY_TEXT_AREA.start.top
+        ),
+      });
+    }
+
+    linesSkipped += message.lineCount;
   }
 }
 
