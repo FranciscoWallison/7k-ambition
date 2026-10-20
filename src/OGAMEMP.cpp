@@ -2419,7 +2419,10 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 	// randomly select a race
 	if( remote.is_host )
 	{
-		tempConfig.race_id = char(mp_obj.get_my_player_id() % MAX_RACE + 1);
+		if (!Ambition::Config::enhancementsAvailable()) {
+			tempConfig.race_id = char(mp_obj.get_my_player_id() % MAX_RACE + 1);
+		}
+
 		raceAssigned[tempConfig.race_id-1] = 1;
 
 		tempConfig.player_nation_color = 1;
