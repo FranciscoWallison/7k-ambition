@@ -586,6 +586,13 @@ void initScrollButton(
   const ScrollButtonDirection direction
 );
 
+int lineCount(
+  Font& font,
+  std::string_view text,
+  const Rectangle area,
+  const int lineSpacing = 2
+);
+
 bool mouseCursorInArea(
   const Rectangle area
 );

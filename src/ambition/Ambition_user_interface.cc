@@ -635,6 +635,30 @@ void initScrollButton(
   );
 }
 
+int lineCount(
+  Font& font,
+  std::string_view text,
+  const Rectangle area,
+  const int lineSpacing
+) {
+  int totalLines;
+  int _unused;
+
+  font.count_line(
+    area.start.left,
+    area.start.top,
+    area.end.left,
+    area.end.top,
+    text.data(),
+    lineSpacing,
+    _unused,
+    totalLines
+  );
+
+  assume(totalLines >= 0);
+  return totalLines;
+}
+
 bool mouseCursorInArea(
   const Rectangle area
 ) {
