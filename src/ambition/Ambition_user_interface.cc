@@ -571,32 +571,28 @@ void draw7kaaScrollbar(
   SlideVBar *scrollbar,
   const int _UNUSED
 ) {
-  /* Refresh the entire trough from the back buffer. */
-  vga_util.blt_buf(
-    scrollbar->scrn_x1,
-    scrollbar->scrn_y1,
-    scrollbar->scrn_x2,
-    scrollbar->scrn_y2
-  );
+  const Rectangle troughArea = {
+    { scrollbar->scrn_x1, scrollbar->scrn_y1 },
+    { scrollbar->scrn_x2, scrollbar->scrn_y2 },
+  };
+  copyBackBufferToFront(troughArea);
 
-  /* Draw the thumb. */
-  const auto thumbTop = scrollbar->rect_top();
-  const auto thumbBottom = scrollbar->rect_bottom();
-  vga_front.bar(
-    scrollbar->scrn_x1,
-    thumbTop,
-    scrollbar->scrn_x2,
-    thumbBottom,
-    VGA_YELLOW + 1
-  );
-  if (thumbBottom - thumbTop > 6) {
+  const auto thumbArea = Rectangle {
+    { scrollbar->scrn_x1, scrollbar->rect_top() },
+    { scrollbar->scrn_x2, scrollbar->rect_bottom() }
+  };
+  drawRectangle(thumbArea, VGA_YELLOW + 1);
+
+  if (thumbArea.height() > 7) {
     constexpr auto BORDER_THICKNESS = 2;
     constexpr auto DO_NOT_FILL = 0;
+    /* ::VgaBuf::d3_panel_up() and ::VgaUtil::d3_panel_up() actually do
+     * different things, so drawPanel() can't be used here. */
     vga_front.d3_panel_up(
-      scrollbar->scrn_x1,
-      thumbTop,
-      scrollbar->scrn_x2,
-      thumbBottom,
+      thumbArea.start.left,
+      thumbArea.start.top,
+      thumbArea.end.left,
+      thumbArea.end.top,
       BORDER_THICKNESS,
       DO_NOT_FILL
     );
