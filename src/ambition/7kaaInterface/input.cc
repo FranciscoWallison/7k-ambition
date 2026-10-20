@@ -1289,18 +1289,20 @@ void resetBuildingMenu(
 
 void setOrClearRallyPoint(
   const short _7kaaX,
-  const short _7kaaY,
-  const bool allowAction
+  const short _7kaaY
 ) {
   if (!Ambition::config.enhancementsAvailable()) {
     return;
   }
 
   const auto location = world.get_loc(_7kaaX, _7kaaY);
-  Ambition::setOrClearRallyPoint(
-    { .x =_7kaaX, .y = _7kaaY },
-    allowAction && location->explored()
-  );
+  bool allowAction
+    = Ambition::UserInterface::mouseCursorInArea(
+      Ambition::UserInterface::VIEWPORT
+    ) && location->explored()
+    && (location->is_firm() || location->is_town());
+
+  Ambition::setOrClearRallyPoint({ .x =_7kaaX, .y = _7kaaY }, allowAction);
 }
 
 

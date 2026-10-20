@@ -40,6 +40,7 @@
 #include "Ambition_time.hh"
 #include "Ambition_trade.hh"
 #include "Ambition_unit.hh"
+#include "Ambition_user_interface.hh"
 
 
 namespace _7kaaAmbitionInterface::Unit {
@@ -317,8 +318,7 @@ void selectUnits(
 bool toggleWaypoint(
   const std::vector<short> _7kaaUnitRecordNumbers,
   const short _7kaaX,
-  const short _7kaaY,
-  const bool allowAction
+  const short _7kaaY
 ) {
   if (!Ambition::config.enhancementsAvailable()) {
     return false;
@@ -335,12 +335,18 @@ bool toggleWaypoint(
     }
   }
 
+  bool allowAction
+    = Ambition::UserInterface::mouseCursorInArea(
+      Ambition::UserInterface::VIEWPORT
+    ) && location->explored()
+    && (location->is_firm() || location->is_town());
+
   for (const auto _7kaaUnitRecordNumber : _7kaaUnitRecordNumbers) {
     auto unit
       = Ambition::Unit::getBy7kaaSpriteRecordNumber(_7kaaUnitRecordNumber);
     unit->toggleWaypoint(
       {
-        .action = (allowAction && location->explored())
+        .action = allowAction
           ? Ambition::Unit::Waypoint::Action::InteractWithBuilding
           : Ambition::Unit::Waypoint::Action::MoveOnly,
         .point = Ambition::Coordinates::Rectangle::from7kaaCoordinates(

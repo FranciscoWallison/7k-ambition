@@ -237,8 +237,7 @@ void resetBuildingMenu(
 
 void setOrClearRallyPoint(
   const short _7kaaX,
-  const short _7kaaY,
-  const bool allowAction
+  const short _7kaaY
 );
 
 } // namespace _7kaaAmbitionInterface::Input
