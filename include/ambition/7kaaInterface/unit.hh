@@ -134,8 +134,7 @@ void selectUnits(
 bool toggleWaypoint(
   const std::vector<short> _7kaaUnitRecordNumbers,
   const short _7kaaX,
-  const short _7kaaY,
-  const bool allowAction
+  const short _7kaaY
 );
 
 } // namespace _7kaaAmbitionInterface::Unit
