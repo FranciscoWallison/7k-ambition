@@ -25,6 +25,7 @@
 
 #pragma once
 
+#include <chrono>
 #include <string>
 #include <vector>
 
@@ -43,6 +44,15 @@ struct LobbyChatMessage {
 
 std::vector<LobbyChatMessage> decode7kaaMessageList(
   DynArray& _7kaaMessageList
+);
+
+std::chrono::hh_mm_ss<std::chrono::minutes> extractSenderTimestamp(
+  std::string_view sender
+);
+
+bool messageIsPlayerNotification(
+  std::string_view sender,
+  std::string_view contents
 );
 
 bool messageIsPlayerNotification(

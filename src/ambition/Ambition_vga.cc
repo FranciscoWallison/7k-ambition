@@ -581,6 +581,13 @@ void displayLobbyChat(
     const auto message = messages[i];
 
     auto text = message.sender;
+    if (Remote::senderHasTimestamp(message.sender)) {
+      text = std::format(
+        "[{:%R}]",
+        Remote::extractSenderTimestamp(message.sender)
+      ) + text.substr(7);
+    }
+
     if (Remote::senderHasTimestamp(message.sender)
       && Remote::messageIsPlayerNotification(message.sender, message.contents)
     ) {

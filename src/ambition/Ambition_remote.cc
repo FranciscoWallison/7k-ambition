@@ -25,7 +25,6 @@
 
 #include "Ambition_remote.hh"
 
-#include <chrono>
 #include <cstdio>
 #include <format>
 
@@ -37,6 +36,8 @@
 #include "OREMOTE.h"
 #include "OWORLD.h"
 #pragma GCC diagnostic pop
+
+#include "Ambition_error_handling.hh"
 
 
 namespace Ambition {
@@ -104,6 +105,33 @@ std::vector<LobbyChatMessage> decode7kaaMessageList(
   }
 
   return lobbyChatMessages;
+}
+
+std::chrono::hh_mm_ss<std::chrono::minutes> extractSenderTimestamp(
+  std::string_view sender
+) {
+  assume(senderHasTimestamp(sender));
+
+  std::istringstream ss{std::string(sender.substr(1, 5))};
+  std::chrono::minutes parsedTimeOfDay;
+  ss >> std::chrono::parse("%R", parsedTimeOfDay);
+  assume(!ss.fail() && ss.peek() == std::char_traits<char>::eof());
+
+  const auto now = std::chrono::system_clock::now();
+  auto timestamp = std::chrono::floor<std::chrono::days>(now) + parsedTimeOfDay;
+  if (timestamp > now) {
+    timestamp -= std::chrono::days{1};
+  }
+
+  const auto localTime
+    = std::chrono::zoned_time{std::chrono::current_zone(), timestamp}
+    .get_local_time();
+
+  return std::chrono::hh_mm_ss{
+    std::chrono::floor<std::chrono::minutes>(
+      localTime - std::chrono::floor<std::chrono::days>(localTime)
+    )
+  };
 }
 
 bool messageIsPlayerNotification(
