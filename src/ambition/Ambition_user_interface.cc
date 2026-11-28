@@ -504,7 +504,7 @@ bool drawInformationPanel(
   Font& font,
   const int lineSpacing
 ) {
-  if (!VIEWPORT.intersects(panelArea)) {
+  if (!bounds.intersects(panelArea)) {
     return false;
   }
 
@@ -520,7 +520,7 @@ bool drawInformationPanel(
 
   /* The panel interferes with the panels drawn by the reports. */
   if (sys.view_mode == MODE_NORMAL) {
-    drawPanel(VIEWPORT.intersection(panelArea));
+    drawPanel(bounds.intersection(panelArea));
   }
 
   const auto restoreVgaFront = !vga.use_back_buf;
@@ -541,7 +541,7 @@ bool drawInformationPanel(
       Clear::None,
       alignment,
       VerticalAlignment::Top,
-      VIEWPORT
+      bounds
     );
   }
 
