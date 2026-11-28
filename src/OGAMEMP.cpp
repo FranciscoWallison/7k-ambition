@@ -2971,6 +2971,9 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 			}
 
 			// ------------ display chat message --------//
+
+			Ambition::Lobby::displayMessageField(messageField, mRefreshFlag);
+
 			if( mRefreshFlag & MGOPTION_OUT_MESSAGE )
 			{
 				messageField.paint();
@@ -4921,6 +4924,9 @@ int Game::mp_select_load_option(char *fileName)
 			}
 
 			// ------------ display chat message --------//
+
+			Ambition::Lobby::displayMessageField(messageField, mRefreshFlag);
+
 			if( mRefreshFlag & MGOPTION_OUT_MESSAGE )
 			{
 				messageField.paint();

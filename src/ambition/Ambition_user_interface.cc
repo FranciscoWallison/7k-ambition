@@ -32,6 +32,7 @@
 #include "COLCODE.h"
 #include "KEY.h"
 #include "OBUTT3D.h"
+#include "OGETA.h"
 #include "OIMGRES.h"
 #include "OMOUSE.h"
 #include "ONATIONA.h"
@@ -851,6 +852,162 @@ void moveScrollbar(
   updateScrollbar(scrollbar, itemCount);
 }
 
+HorizontalAlignment oppositeAlignment(
+  const HorizontalAlignment alignment
+) {
+  switch (alignment) {
+  case HorizontalAlignment::Centre:
+    return HorizontalAlignment::Centre;
+  case HorizontalAlignment::Left:
+    return HorizontalAlignment::Right;
+  case HorizontalAlignment::Right:
+    return HorizontalAlignment::Left;
+  }
+
+  assume(
+    false,
+    std::format("Invalid alignment: {}", static_cast<int>(alignment))
+  );
+}
+
+void printFieldText(
+  GetA& _7kaaField,
+  Font& font,
+  const Rectangle& area,
+  const HorizontalAlignment textAlignment
+) {
+  const auto entireTextArea = Rectangle::fromPixel(
+    { 0, 0 },
+    {
+      .width = font.text_width(_7kaaField.disp_field) + 1,
+      .height = font.max_font_height,
+    }
+  );
+  constexpr auto BITMAP_HEADER_SIZE = 4;
+  assume(
+    (BITMAP_HEADER_SIZE
+      + entireTextArea.width() * entireTextArea.height())
+    <= COMMON_DATA_BUF_SIZE
+  );
+
+  const auto drawBuffer = Vga::prepareBitmapBuffer(
+    sys.common_data_buf,
+    entireTextArea.size()
+  );
+
+  printText(
+    font,
+    _7kaaField.disp_field,
+    entireTextArea,
+    Clear::None,
+    textAlignment,
+    VerticalAlignment::Top,
+    entireTextArea,
+    drawBuffer,
+    entireTextArea.width()
+  );
+
+  /* Underline for the selected area. */
+  const Rectangle underlineArea = {
+    {
+      .left = font.text_width(_7kaaField.disp_field, _7kaaField.mark_begin()),
+      .top = font.font_height - 1,
+    },
+    {
+      .left = font.text_width(_7kaaField.disp_field, _7kaaField.mark_end()),
+      .top = font.font_height - 1,
+    },
+  };
+  IMGbar(
+    drawBuffer,
+    entireTextArea.width(),
+    underlineArea.start.left,
+    underlineArea.start.top,
+    underlineArea.end.left,
+    underlineArea.end.top,
+    V_BLACK
+  );
+
+  /* Vertical bar for the cursor. */
+  const auto cursorArea = Rectangle::fromPixel(
+    {
+      .left = font.text_width(_7kaaField.disp_field, _7kaaField.cursor_pos),
+      .top = 0
+    },
+    {
+      .width = 1,
+      .height = font.font_height
+    }
+  );
+  IMGbar(
+    drawBuffer,
+    entireTextArea.width(),
+    cursorArea.start.left,
+    cursorArea.start.top,
+    cursorArea.end.left,
+    cursorArea.end.top,
+    V_BLACK
+  );
+
+  if (!::Vga::use_back_buf) {
+    mouse.hide_area(
+      area.start.left,
+      area.start.top,
+      area.end.left,
+      area.end.top
+    );
+
+    copyBackBufferToFront(area);
+  }
+
+  auto window = entireTextArea.internal(
+    {
+      .width = std::min(area.width(), entireTextArea.width()),
+      .height = area.height()
+    },
+    oppositeAlignment(textAlignment),
+    VerticalAlignment::Top
+  );
+  auto& previousWindowLeft = _7kaaField.x_limit;
+  if (window.start.left > previousWindowLeft) {
+    const auto distance = window.start.left - previousWindowLeft;
+    window.start.left -= distance;
+    window.end.left -= distance;
+  }
+  if (window.start.left > cursorArea.start.left) {
+    previousWindowLeft = cursorArea.start.left;
+    const auto distance = window.start.left - cursorArea.start.left;
+    window.start.left -= distance;
+    window.end.left -= distance;
+  }
+  if (window.end.left < cursorArea.start.left) {
+    const auto distance = cursorArea.start.left - window.end.left;
+    window.start.left += distance;
+    window.end.left += distance;
+  }
+  previousWindowLeft = window.start.left;
+
+  const auto sourceBufferStart
+    = sys.common_data_buf
+    + window.start.top * entireTextArea.width()
+    + window.start.left;
+  memcpy(sourceBufferStart, sys.common_data_buf, BITMAP_HEADER_SIZE);
+
+  vga.active_buf->put_bitmap_area_trans(
+    area.start.left,
+    area.start.top,
+    sourceBufferStart,
+    0,
+    0,
+    window.width() - 1,
+    window.height() - 1
+  );
+
+  if (!::Vga::use_back_buf) {
+    mouse.show_area();
+  }
+}
+
 void printParagraph(
   Font& font,
   const std::string text,
@@ -919,7 +1076,9 @@ void printText(
   const Clear clear,
   const HorizontalAlignment horizontalAlignment,
   const VerticalAlignment verticalAlignment,
-  const Rectangle& bounds
+  const Rectangle& bounds,
+  char* const destination,
+  const int destinationPitch
 ) {
   const auto sections = processCodes(text);
 
@@ -971,10 +1130,10 @@ void printText(
   const auto withinBounds = bounds.contains(drawArea);
   const auto drawBuffer
     = withinBounds
-    ? vga.active_buf->buf_ptr(drawArea.start.left, drawArea.start.top)
+    ? (destination + destinationPitch * drawArea.start.top + drawArea.start.left)
     : Vga::prepareBitmapBuffer(sys.common_data_buf, drawArea.size());
   const auto bufferPitch
-    = withinBounds ? vga.active_buf->buf_pitch() : drawArea.width();
+    = withinBounds ? destinationPitch : drawArea.width();
 
   auto printArea = Rectangle::fromPixel(
     { .left = 0, .top = 0 },
@@ -1030,7 +1189,9 @@ void printText(
       inside.size()
     );
 
-    vga.active_buf->put_bitmap_area_trans(
+    IMGbltAreaTrans(
+      destination,
+      destinationPitch,
       drawArea.start.left,
       drawArea.start.top,
       sys.common_data_buf,

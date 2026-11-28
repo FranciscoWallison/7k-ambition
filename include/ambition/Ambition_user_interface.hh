@@ -27,6 +27,7 @@
 
 #include "COLOR.h"
 #include "OFONT.h"
+#include "OVGA.h"
 
 #include <vector>
 
@@ -34,6 +35,7 @@
 
 class Button3D;
 class Font;
+class GetA;
 class SlideVBar;
 
 
@@ -640,6 +642,17 @@ void moveScrollbar(
   const int itemCount
 );
 
+HorizontalAlignment oppositeAlignment(
+  const HorizontalAlignment alignment
+);
+
+void printFieldText(
+  GetA& _7kaaField,
+  Font& font,
+  const Rectangle& area,
+  const HorizontalAlignment textAlignment = HorizontalAlignment::Left
+);
+
 void printParagraph(
   Font& font,
   const std::string text,
@@ -658,7 +671,9 @@ void printText(
   const Clear clear = Clear::None,
   const HorizontalAlignment horizontalAlignment = HorizontalAlignment::Left,
   const VerticalAlignment verticalAlignment = VerticalAlignment::Top,
-  const Rectangle& bounds = BOUNDS
+  const Rectangle& bounds = BOUNDS,
+  char* const destination = vga.active_buf->buf_ptr(),
+  const int destinationPitch = vga.active_buf->buf_pitch()
 );
 
 void resetState(

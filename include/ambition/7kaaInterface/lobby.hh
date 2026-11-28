@@ -73,6 +73,11 @@ void displayChatMessages(
   long& refreshFlag
 );
 
+void displayMessageField(
+  GetA& _7kaaInputField,
+  long& refreshFlag
+);
+
 void initialiseChatMessaging(
   GetA& _7kaaInputField
 );

@@ -199,6 +199,24 @@ void displayChatMessages(
   refreshFlag &= ~REFRESH_MESSAGES_AREA;
 }
 
+void displayMessageField(
+  GetA& _7kaaInputField,
+  long& refreshFlag
+) {
+  if (!Ambition::config.enhancementsAvailable()) {
+    return;
+  }
+
+  Ambition::UserInterface::printFieldText(
+    _7kaaInputField,
+    Ambition::UserInterface::Multiplayer::GameSetup::Chat::FONT,
+    Ambition::UserInterface::Multiplayer::GameSetup::Chat::DRAFT_TEXT_AREA
+  );
+
+  constexpr auto REFRESH_DRAFT_AREA = 0x1 << 2;
+  refreshFlag &= ~REFRESH_DRAFT_AREA;
+}
+
 void initialiseChatMessaging(
   GetA& _7kaaInputField
 ) {
