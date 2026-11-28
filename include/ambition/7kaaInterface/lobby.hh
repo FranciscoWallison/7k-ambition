@@ -71,7 +71,7 @@ void sendChatHistory(
 
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
-  const int _7kaaPlayerId,
+  const unsigned int _7kaaPlayerId,
   DynArray& messageList,
   long& refreshFlag
 );
