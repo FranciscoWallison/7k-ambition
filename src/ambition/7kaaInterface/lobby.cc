@@ -80,6 +80,12 @@ const std::map<
 };
 
 
+std::map<
+  unsigned int,
+  std::string
+> playerNames;
+
+
 std::string checksumMismatchMessage(
   const std::string _7kaaCalculation
 ) {
@@ -128,6 +134,12 @@ void displayChatMessages(
   refreshFlag &= ~REFRESH_MESSAGES_AREA;
 }
 
+void removePlayerName(
+  const unsigned int _7kaaPlayerId
+) {
+  playerNames.erase(_7kaaPlayerId);
+}
+
 void sendChatHistory(
   const int _7kaaPlayerId,
   DynArray& messageList
@@ -149,8 +161,11 @@ void sendPlayerNotification(
   DynArray& messageList,
   long& refreshFlag
 ) {
-  const auto _7kaaPlayer = mp_obj.search_player(_7kaaPlayerId);
-  const auto name = _7kaaPlayer ? _7kaaPlayer->name : "A player";
+  const auto nameIterator = playerNames.find(_7kaaPlayerId);
+  const auto name
+    = nameIterator != playerNames.cend()
+    ? nameIterator->second
+    : _("{unknown player}");
   sendPlayerNotification(transition, name, messageList, refreshFlag);
 }
 void sendPlayerNotification(
@@ -174,6 +189,13 @@ void sendPlayerNotification(
     messageList,
     refreshFlag
   );
+}
+
+void setPlayerName(
+  const unsigned int _7kaaPlayerId,
+  const std::string name
+) {
+  playerNames.insert_or_assign(_7kaaPlayerId, name);
 }
 
 std::string versionMismatchMessage(

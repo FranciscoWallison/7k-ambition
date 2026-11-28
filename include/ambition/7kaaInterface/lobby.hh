@@ -60,6 +60,10 @@ void displayChatMessages(
   long& refreshFlag
 );
 
+void removePlayerName(
+  const unsigned int _7kaaPlayerId
+);
+
 void sendChatHistory(
   const int _7kaaPlayerId,
   DynArray& messageList
@@ -76,6 +80,11 @@ void sendPlayerNotification(
   const std::string name,
   DynArray& messageList,
   long& refreshFlag
+);
+
+void setPlayerName(
+  const unsigned int _7kaaPlayerId,
+  const std::string name
 );
 
 std::string versionMismatchMessage(
