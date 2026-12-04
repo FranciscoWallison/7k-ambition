@@ -18,7 +18,7 @@ speaking, considered to be the player's experience.
 
 ### Fixed
 
-- Fixed Ships moving up to but not entering Harbours when given a waypoint to on
+- Fixed Ships moving up to but not entering Harbours when given a waypoint on
   top of a Harbour.
 - Show the correct error message about the config.txt file settings, instead of
   a version mismatch, when the version matches but there are no config.txt

@@ -31,7 +31,7 @@ std::vector<VersionUpdates> getVersionDetails(
       {
         .heading = HEADING_FIXED,
         .items = {
-          _("Fixed Ships moving up to but not entering Harbours when given a waypoint to on top of a Harbour."),
+          _("Fixed Ships moving up to but not entering Harbours when given a waypoint on top of a Harbour."),
           _("Show the correct error message about the config.txt file settings, instead of a version mismatch, when the version matches but there are no config.txt settings changes."),
           _("Fixed the multiplayer default civilisation always being Maya.  It will now default to your last-used civilisation, the same way that singleplayer does."),
           _("Fixed the printing of the path separator (/ instead of \\) in the path of the config file in the version mismatch message on Windows."),
