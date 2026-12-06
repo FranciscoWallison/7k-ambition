@@ -136,8 +136,7 @@ void sendLobbyChatHistory(
 void sendLobbyChatMessage(
   const std::string from,
   const std::string contents,
-  DynArray& messageList,
-  long& refreshFlag
+  DynArray& messageList
 ) {
   std::string::size_type charactersSent = 0;
 
@@ -172,8 +171,6 @@ void sendLobbyChatMessage(
       messageList.linkout(1);
     }
     messageList.linkin(&message);
-    constexpr auto REFRESH_MESSAGES_AREA = 0x2;
-    refreshFlag |= REFRESH_MESSAGES_AREA;
 
     /* Send the message to the other players. */
     mp_obj.send(BROADCAST_PID, &message, sizeof(message));

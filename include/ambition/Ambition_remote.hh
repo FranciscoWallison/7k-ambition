@@ -59,8 +59,7 @@ void sendLobbyChatHistory(
 void sendLobbyChatMessage(
   const std::string from,
   const std::string contents,
-  DynArray& messageList,
-  long& refreshFlag
+  DynArray& messageList
 );
 
 } // namespace Ambition::Remote

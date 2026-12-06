@@ -43,6 +43,7 @@
 
 namespace _7kaaAmbitionInterface::Lobby {
 
+constexpr auto REFRESH_MESSAGES_AREA = 0x1 << 1;
 const std::map<
   PlayerStatusTransition,
   std::string
@@ -123,7 +124,6 @@ void displayChatMessages(
     return;
   }
 
-  constexpr auto REFRESH_MESSAGES_AREA = 0x2;
   if (!(refreshFlag & REFRESH_MESSAGES_AREA)) {
     return;
   }
@@ -186,9 +186,9 @@ void sendPlayerNotification(
   Ambition::Remote::sendLobbyChatMessage(
     format("<%s", name.c_str()),
     PLAYER_STATUS_TRANSITION_MESSAGES.at(transition),
-    _7kaaMessageList,
-    refreshFlag
+    _7kaaMessageList
   );
+  refreshFlag |= REFRESH_MESSAGES_AREA;
 }
 
 void setPlayerName(
