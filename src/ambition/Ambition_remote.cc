@@ -64,23 +64,23 @@ struct MpStructChatMsg {
 
 
 std::vector<LobbyChatMessage> decode7kaaMessageList(
-  DynArray& messageList
+  DynArray& _7kaaMessageList
 ) {
   std::vector<LobbyChatMessage> lobbyChatMessages;
 
-  std::vector<bool> _7kaaMessageProcessed(messageList.size() + 1, false);
-  for (auto i = 1; i <= messageList.size(); i++) {
+  std::vector<bool> _7kaaMessageProcessed(_7kaaMessageList.size() + 1, false);
+  for (auto i = 1; i <= _7kaaMessageList.size(); i++) {
     if (_7kaaMessageProcessed[i]) {
       continue;
     }
 
     const auto base7kaaMessage
-      = static_cast<MpStructChatMsg*>(messageList.get(i));
+      = static_cast<MpStructChatMsg*>(_7kaaMessageList.get(i));
     auto message = LobbyChatMessage(base7kaaMessage->sender, {});
 
-    for (auto j = i; j <= messageList.size(); j++) {
+    for (auto j = i; j <= _7kaaMessageList.size(); j++) {
       const auto _7kaaMessage
-        = static_cast<MpStructChatMsg*>(messageList.get(j));
+        = static_cast<MpStructChatMsg*>(_7kaaMessageList.get(j));
 
       if (_7kaaMessage->sender != message.sender) {
         continue;

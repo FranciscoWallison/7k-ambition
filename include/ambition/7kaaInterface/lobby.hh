@@ -56,7 +56,7 @@ bool configFlagsMatch(
 );
 
 void displayChatMessages(
-  DynArray& messageList,
+  DynArray& _7kaaMessageList,
   long& refreshFlag
 );
 
@@ -66,19 +66,19 @@ void removePlayerName(
 
 void sendChatHistory(
   const int _7kaaPlayerId,
-  DynArray& messageList
+  DynArray& _7kaaMessageList
 );
 
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
   const unsigned int _7kaaPlayerId,
-  DynArray& messageList,
+  DynArray& _7kaaMessageList,
   long& refreshFlag
 );
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
   const std::string name,
-  DynArray& messageList,
+  DynArray& _7kaaMessageList,
   long& refreshFlag
 );
 
