@@ -572,7 +572,7 @@ void displayInnGuestLeavingSoonMark(
 namespace Vga {
 
 void displayLobbyChat(
-  const std::vector<Remote::LobbyChatMessage> messages
+  const std::vector<Remote::LobbyChatMessage>& messages
 ) {
   auto textArea = UserInterface::Multiplayer::GameSetup::Chat::AREA;
   copyBackBufferToFront(textArea);
