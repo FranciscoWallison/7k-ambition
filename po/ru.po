@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 18:27+1000\n"
+"POT-Creation-Date: 2026-12-07 18:29+1000\n"
 "PO-Revision-Date: 2026-12-07 18:17+1000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -72,49 +72,53 @@ msgstr "(слишком близко)"
 
 #. TRANSLATORS: These ones are preceded by the player name, and are used in
 #. * the multiplayer lobby.
-#: src/ambition/7kaaInterface/lobby.cc:52
+#: src/ambition/7kaaInterface/lobby.cc:62
 msgid "attempted to join the game, but has a mismatching version.>"
 msgstr ""
 
-#: src/ambition/7kaaInterface/lobby.cc:56
+#: src/ambition/7kaaInterface/lobby.cc:66
 #, fuzzy
 msgid "was unable to join the game, because it is already full.>"
 msgstr ""
 "Вы не можете присоединится к игре потому что хост загружает сохранение."
 
-#: src/ambition/7kaaInterface/lobby.cc:60
+#: src/ambition/7kaaInterface/lobby.cc:70
 msgid "attempted to join the game, but did not provide the correct password.>"
 msgstr ""
 
-#: src/ambition/7kaaInterface/lobby.cc:62
+#: src/ambition/7kaaInterface/lobby.cc:72
 msgid "joined the game.>"
 msgstr ""
 
-#: src/ambition/7kaaInterface/lobby.cc:65
+#: src/ambition/7kaaInterface/lobby.cc:75
 msgid "attempted to join the game, but did not choose a save file.>"
 msgstr ""
 
-#: src/ambition/7kaaInterface/lobby.cc:69
+#: src/ambition/7kaaInterface/lobby.cc:79
 #, fuzzy
 msgid "attempted to join the game, but was trying to load a save file.>"
 msgstr ""
 "Вы не можете присоединится к игре потому что хост не загружает сохранение."
 
-#: src/ambition/7kaaInterface/lobby.cc:73
+#: src/ambition/7kaaInterface/lobby.cc:83
 msgid "attempted to join the game, but did not choose a matching save file.>"
 msgstr ""
 
-#: src/ambition/7kaaInterface/lobby.cc:75
+#: src/ambition/7kaaInterface/lobby.cc:85
 #, fuzzy
 msgid "has left the game.>"
 msgstr "Невозможно создать игру"
 
-#: src/ambition/7kaaInterface/lobby.cc:76
+#: src/ambition/7kaaInterface/lobby.cc:86
 msgid "is ready to start.>"
 msgstr ""
 
-#: src/ambition/7kaaInterface/lobby.cc:77
+#: src/ambition/7kaaInterface/lobby.cc:87
 msgid "is no longer ready to start.>"
+msgstr ""
+
+#: src/ambition/7kaaInterface/lobby.cc:287
+msgid "{unknown player}"
 msgstr ""
 
 #: src/ambition/7kaaInterface/score.cc:104
@@ -362,106 +366,106 @@ msgid ""
 msgstr ""
 
 # data/resource/help.res:377
-#: src/ambition/Ambition_vga.cc:392
+#: src/ambition/Ambition_vga.cc:410
 msgid "Assassinate"
 msgstr "Умертвить"
 
-#: src/ambition/Ambition_vga.cc:424
+#: src/ambition/Ambition_vga.cc:442
 #, c-format
 msgid "Hit Points: %.0f"
 msgstr "Очки здоровья: %.0f"
 
-#: src/ambition/Ambition_vga.cc:463
+#: src/ambition/Ambition_vga.cc:481
 msgid "Speed: "
 msgstr "Скорость: "
 
-#: src/ambition/Ambition_vga.cc:465
+#: src/ambition/Ambition_vga.cc:483
 msgid "PAUSED"
 msgstr "ПРИОСТАНОВЛЕНА"
 
-#: src/ambition/Ambition_vga.cc:467
+#: src/ambition/Ambition_vga.cc:485
 msgid "UNLIMITED"
 msgstr "БЕЗГРАНИЧНА"
 
-#: src/ambition/Ambition_vga.cc:492
+#: src/ambition/Ambition_vga.cc:510
 msgid "GAME IS PAUSED"
 msgstr "ИГРА ПРИОСТАНОВЛЕНА"
 
-#: src/ambition/Ambition_vga.cc:519 src/OR_MIL.cpp:103 src/OR_NAT.cpp:138
+#: src/ambition/Ambition_vga.cc:537 src/OR_MIL.cpp:103 src/OR_NAT.cpp:138
 msgid "Status"
 msgstr "Состояние"
 
-#: src/ambition/Ambition_vga.cc:521
+#: src/ambition/Ambition_vga.cc:539
 msgid "Leaving soon"
 msgstr "Скоро уйдёт"
 
-#: src/ambition/Ambition_vga.cc:521
+#: src/ambition/Ambition_vga.cc:539
 msgid "Enjoying stay"
 msgstr "Доволен"
 
-#: src/ambition/Ambition_vga.cc:546
+#: src/ambition/Ambition_vga.cc:564
 msgid "*"
 msgstr ""
 
-#: src/ambition/Ambition_vga.cc:573
+#: src/ambition/Ambition_vga.cc:665
 msgid "Steal Reports"
 msgstr "Украсть донесения"
 
-#: src/ambition/Ambition_vga.cc:666
+#: src/ambition/Ambition_vga.cc:758
 msgid "Goods supplied"
 msgstr "Товаров достав."
 
-#: src/ambition/Ambition_vga.cc:720
+#: src/ambition/Ambition_vga.cc:812
 #, c-format
 msgid "Level: %d"
 msgstr "Уровень: %d"
 
 #. TRANSLATORS: The short form of Clay.  Used when space is limited.
-#: src/ambition/Ambition_vga.cc:727
+#: src/ambition/Ambition_vga.cc:819
 msgid "Cl"
 msgstr "Гл."
 
 #. TRANSLATORS: The short form of Copper.  Used when space is limited.
-#: src/ambition/Ambition_vga.cc:729
+#: src/ambition/Ambition_vga.cc:821
 msgid "Co"
 msgstr "Ме."
 
 #. TRANSLATORS: The short form of Iron.  Used when space is limited.
-#: src/ambition/Ambition_vga.cc:731
+#: src/ambition/Ambition_vga.cc:823
 msgid "Ir"
 msgstr "Же."
 
-#: src/ambition/Ambition_vga.cc:745 src/ambition/Ambition_vga.cc:2579
+#: src/ambition/Ambition_vga.cc:837 src/ambition/Ambition_vga.cc:2671
 #: src/OF_BASE.cpp:398 src/OF_CAMP.cpp:597 src/OR_MIL.cpp:99 src/OSKILL.cpp:32
 msgid "Leadership"
 msgstr "Полководч."
 
-#: src/ambition/Ambition_vga.cc:750 src/ambition/Ambition_vga.cc:765
+#: src/ambition/Ambition_vga.cc:842 src/ambition/Ambition_vga.cc:857
 msgid "No general"
 msgstr "Нет ген."
 
 #. TRANSLATORS: Short form of Leadership, with the value following.
-#: src/ambition/Ambition_vga.cc:760
+#: src/ambition/Ambition_vga.cc:852
 #, c-format
 msgid "Ldr: %d"
 msgstr "Плк.: %d"
 
-#: src/ambition/Ambition_vga.cc:774
+#: src/ambition/Ambition_vga.cc:866
 #, c-format
 msgid "Ordos: %d"
 msgstr "Ордов: %d"
 
 #. TRANSLATORS: Short form of "no resources".
-#: src/ambition/Ambition_vga.cc:806
+#: src/ambition/Ambition_vga.cc:898
 msgid "No res"
 msgstr ""
 
-#: src/ambition/Ambition_vga.cc:818
+#: src/ambition/Ambition_vga.cc:910
 msgid "Idle"
 msgstr ""
 
 #. TRANSLATORS: Short form of "<number> workers (<average skill>)".
-#: src/ambition/Ambition_vga.cc:832
+#: src/ambition/Ambition_vga.cc:924
 #, c-format
 msgid "%d wrk (%d)"
 msgid_plural "%d wrk (%d)"
@@ -470,7 +474,7 @@ msgstr[1] "%d рбч (%d)"
 msgstr[2] "%d рбч (%d)"
 
 #. TRANSLATORS: Short form of "<number> workers".
-#: src/ambition/Ambition_vga.cc:846
+#: src/ambition/Ambition_vga.cc:938
 #, c-format
 msgid "%d wrk"
 msgid_plural "%d wrk"
@@ -480,7 +484,7 @@ msgstr[2] "%d рбч"
 
 #. TRANSLATORS: Short form of "<number> soldiers (<combined combat
 #. rating>)".
-#: src/ambition/Ambition_vga.cc:860
+#: src/ambition/Ambition_vga.cc:952
 #, c-format
 msgid "%d sld (%.0f)"
 msgid_plural "%d sld (%.0f)"
@@ -492,12 +496,12 @@ msgstr[2] "%d слд (%.0f)"
 #. * to indicate that this Inn is too close to another Inn, and so will
 #. * have fewer mercenaries.  There is less room here than next to the
 #. * name.
-#: src/ambition/Ambition_vga.cc:876
+#: src/ambition/Ambition_vga.cc:968
 msgctxt "standard_panel"
 msgid "(too close)"
 msgstr "(сл. близко)"
 
-#: src/ambition/Ambition_vga.cc:880
+#: src/ambition/Ambition_vga.cc:972
 #, c-format
 msgid "%d guest"
 msgid_plural "%d guests"
@@ -505,46 +509,46 @@ msgstr[0] "%d постоялец"
 msgstr[1] "%d постоял."
 msgstr[2] "%d постоял."
 
-#: src/ambition/Ambition_vga.cc:892
+#: src/ambition/Ambition_vga.cc:984
 #, c-format
 msgid "Ships: %d/%d"
 msgstr "Кор.: %d/%d"
 
 #. TRANSLATORS: The short form of Raw Clay.  Used when space is limited.
-#: src/ambition/Ambition_vga.cc:918
+#: src/ambition/Ambition_vga.cc:1010
 msgid "Raw Cl"
 msgstr "Сыр. Г."
 
 #. TRANSLATORS: The short form of Raw Copper.  Used when space is limited.
-#: src/ambition/Ambition_vga.cc:920
+#: src/ambition/Ambition_vga.cc:1012
 msgid "Raw Co"
 msgstr "Сыр. М."
 
 #. TRANSLATORS: The short form of Raw Iron.  Used when space is limited.
-#: src/ambition/Ambition_vga.cc:922
+#: src/ambition/Ambition_vga.cc:1014
 msgid "Raw Ir"
 msgstr "Сыр. Ж."
 
 # data/resource/std/00003-RAW.dbf
-#: src/ambition/Ambition_vga.cc:923
+#: src/ambition/Ambition_vga.cc:1015
 msgid "Clay"
 msgstr "Глина"
 
 # data/resource/std/00003-RAW.dbf
-#: src/ambition/Ambition_vga.cc:924
+#: src/ambition/Ambition_vga.cc:1016
 msgid "Copper"
 msgstr "Медь"
 
 # data/resource/std/00003-RAW.dbf
-#: src/ambition/Ambition_vga.cc:925
+#: src/ambition/Ambition_vga.cc:1017
 msgid "Iron"
 msgstr "Железо"
 
-#: src/ambition/Ambition_vga.cc:946
+#: src/ambition/Ambition_vga.cc:1038
 msgid "Empty"
 msgstr "Пустой"
 
-#: src/ambition/Ambition_vga.cc:962
+#: src/ambition/Ambition_vga.cc:1054
 #, c-format
 msgctxt "narrow_panel"
 msgid "(%s%d Spy)"
@@ -553,7 +557,7 @@ msgstr[0] "(%s%d Шп)"
 msgstr[1] "(%s%d Шп)"
 msgstr[2] "(%s%d Шп)"
 
-#: src/ambition/Ambition_vga.cc:968
+#: src/ambition/Ambition_vga.cc:1060
 #, c-format
 msgctxt "standard_panel"
 msgid "(%s%d Spy)"
@@ -563,25 +567,25 @@ msgstr[1] "(%s%d Шп-а)"
 msgstr[2] "(%s%d Шп-ов)"
 
 #. TRANSLATORS: Short for "General", when the General is a spy.
-#: src/ambition/Ambition_vga.cc:973
+#: src/ambition/Ambition_vga.cc:1065
 msgid "G+"
 msgstr "Г+"
 
 #. TRANSLATORS: Short for "population".
-#: src/ambition/Ambition_vga.cc:1008
+#: src/ambition/Ambition_vga.cc:1100
 msgid "Pop"
 msgstr "Насел."
 
 #. TRANSLATORS: Short for "loyalty" and "resistance".
-#: src/ambition/Ambition_vga.cc:1016
+#: src/ambition/Ambition_vga.cc:1108
 msgid "Lty"
 msgstr "Пред."
 
-#: src/ambition/Ambition_vga.cc:1016
+#: src/ambition/Ambition_vga.cc:1108
 msgid "Rst"
 msgstr "Сопр."
 
-#: src/ambition/Ambition_vga.cc:1075
+#: src/ambition/Ambition_vga.cc:1167
 #, c-format
 msgid "(%d Spy)"
 msgid_plural "(%d Spies)"
@@ -589,30 +593,30 @@ msgstr[0] "(%d Шпион)"
 msgstr[1] "(%d Шпиона)"
 msgstr[2] "(%d Шпионов)"
 
-#: src/ambition/Ambition_vga.cc:1824
+#: src/ambition/Ambition_vga.cc:1916
 msgid "Feedback"
 msgstr "Прокомментировать"
 
-#: src/ambition/Ambition_vga.cc:1954
+#: src/ambition/Ambition_vga.cc:2046
 msgid "Guests"
 msgstr "Постояльцы"
 
-#: src/ambition/Ambition_vga.cc:2157
+#: src/ambition/Ambition_vga.cc:2249
 #, c-format
 msgid "Your spy estimates a success chance of %d%%."
 msgstr "Ваш шпион оценивает шанс успеха в %d%%."
 
-#: src/ambition/Ambition_vga.cc:2201
+#: src/ambition/Ambition_vga.cc:2293
 #, c-format
 msgid "Your spy suggests a bribe of $%'d."
 msgstr "Ваш шпион предлагает размер взятки: $%'d."
 
 # data/resource/tut_list.res
-#: src/ambition/Ambition_vga.cc:2228
+#: src/ambition/Ambition_vga.cc:2320
 msgid "Ships"
 msgstr "Корабли"
 
-#: src/ambition/Ambition_vga.cc:2273
+#: src/ambition/Ambition_vga.cc:2365
 #, c-format
 msgid "Leading %d unit"
 msgid_plural "Leading %d units"
@@ -620,41 +624,41 @@ msgstr[0] "Ведёт %d ратника"
 msgstr[1] "Ведёт %d ратника"
 msgstr[2] "Ведёт %d ратников"
 
-#: src/ambition/Ambition_vga.cc:2277
+#: src/ambition/Ambition_vga.cc:2369
 msgid "No units assigned"
 msgstr "Ратники не назначены"
 
-#: src/ambition/Ambition_vga.cc:2280
+#: src/ambition/Ambition_vga.cc:2372
 msgid "No leader assigned"
 msgstr "Военачальник не назначен"
 
-#: src/ambition/Ambition_vga.cc:2282
+#: src/ambition/Ambition_vga.cc:2374
 msgid "Leader out of range"
 msgstr "Военачальник вне зоны действия"
 
-#: src/ambition/Ambition_vga.cc:2284
+#: src/ambition/Ambition_vga.cc:2376
 msgid "Leader is providing bonuses"
 msgstr "Военачальник предоставляет бонусы"
 
-#: src/ambition/Ambition_vga.cc:2295 src/OR_TOWN.cpp:112
+#: src/ambition/Ambition_vga.cc:2387 src/OR_TOWN.cpp:112
 msgid "Unit Cost"
 msgstr "За каждое"
 
-#: src/ambition/Ambition_vga.cc:2302 src/OR_ECO.cpp:103 src/OR_TOWN.cpp:118
+#: src/ambition/Ambition_vga.cc:2394 src/OR_ECO.cpp:103 src/OR_TOWN.cpp:118
 msgid "Yearly Expense"
 msgstr "Годовой расход"
 
-#: src/ambition/Ambition_vga.cc:2335 src/ambition/Ambition_vga.cc:2354
-#: src/ambition/Ambition_vga.cc:2420
+#: src/ambition/Ambition_vga.cc:2427 src/ambition/Ambition_vga.cc:2446
+#: src/ambition/Ambition_vga.cc:2512
 msgid "$"
 msgstr ""
 
-#: src/ambition/Ambition_vga.cc:2523
+#: src/ambition/Ambition_vga.cc:2615
 #, c-format
 msgid "Surplus Peasants: %'d"
 msgstr ""
 
-#: src/ambition/Ambition_vga.cc:2573 src/OFIRMIF.cpp:728 src/OFIRMIF.cpp:735
+#: src/ambition/Ambition_vga.cc:2665 src/OFIRMIF.cpp:728 src/OFIRMIF.cpp:735
 #: src/OFIRMIF2.cpp:93 src/OFIRMIF3.cpp:532 src/OF_BASE.cpp:409
 #: src/OF_CAMP.cpp:608 src/OINFO.cpp:764 src/OR_MIL.cpp:100 src/OR_SPY.cpp:78
 #: src/OR_TOWN.cpp:86 src/OTOWNIF.cpp:322 src/OTOWNIF.cpp:1518
@@ -662,15 +666,15 @@ msgstr ""
 msgid "Loyalty"
 msgstr "Предданость"
 
-#: src/ambition/Ambition_vga.cc:2590 src/ambition/Ambition_vga.cc:2655
+#: src/ambition/Ambition_vga.cc:2682 src/ambition/Ambition_vga.cc:2747
 msgid "Yearly Upkeep"
 msgstr ""
 
-#: src/ambition/Ambition_vga.cc:2603 src/ambition/Ambition_vga.cc:2666
+#: src/ambition/Ambition_vga.cc:2695 src/ambition/Ambition_vga.cc:2758
 msgid "Attack Range"
 msgstr ""
 
-#: src/ambition/Ambition_vga.cc:2709
+#: src/ambition/Ambition_vga.cc:2801
 #, c-format
 msgid "Your spy estimates an escape chance of %d%%."
 msgstr "Ваш шпион оценивает шанс побега в %d%%."
@@ -679,7 +683,7 @@ msgstr "Ваш шпион оценивает шанс побега в %d%%."
 #. number>. … Your config.txt file can be found here: <config directory
 #. path and path separator>config.txt …
 #. The name of the file—config.txt—does not change with language.
-#: src/ambition/Ambition_vga.cc:2808
+#: src/ambition/Ambition_vga.cc:2900
 #, c-format
 msgid ""
 "Your game version may not match the host's version.\n"
@@ -3138,20 +3142,20 @@ msgid "Multiple startup mode options present on the command line."
 msgstr "В командной строке имеется несколько параметров режима запуска."
 
 #: src/OBOX.cpp:180 src/OBOX.cpp:207 src/OBOX.cpp:210 src/OBOX.cpp:264
-#: src/OGAMEMP.cpp:1524 src/OGAMEMP.cpp:1625 src/OGAMEMP.cpp:3038
-#: src/OGAMEMP.cpp:3103 src/OGAMEMP.cpp:3408 src/OGAMEMP.cpp:3411
-#: src/OGAMEMP.cpp:3414 src/OGAMEMP.cpp:3417 src/OGAMEMP.cpp:3420
-#: src/OGAMEMP.cpp:3423 src/OGAMEMP.cpp:3426 src/OGAMEMP.cpp:3474
-#: src/OGAMEMP.cpp:4955 src/OGAMEMP.cpp:5021 src/OGAMEMP.cpp:5200
-#: src/OGAMEMP.cpp:5203 src/OGAMEMP.cpp:5206 src/OGAMEMP.cpp:5209
-#: src/OGAMEMP.cpp:5212 src/OGAMEMP.cpp:5215 src/OGAMEMP.cpp:5218
-#: src/OGAMEMP.cpp:5266
+#: src/OGAMEMP.cpp:1525 src/OGAMEMP.cpp:1626 src/OGAMEMP.cpp:3050
+#: src/OGAMEMP.cpp:3119 src/OGAMEMP.cpp:3443 src/OGAMEMP.cpp:3446
+#: src/OGAMEMP.cpp:3449 src/OGAMEMP.cpp:3452 src/OGAMEMP.cpp:3455
+#: src/OGAMEMP.cpp:3458 src/OGAMEMP.cpp:3461 src/OGAMEMP.cpp:3509
+#: src/OGAMEMP.cpp:5004 src/OGAMEMP.cpp:5074 src/OGAMEMP.cpp:5275
+#: src/OGAMEMP.cpp:5278 src/OGAMEMP.cpp:5281 src/OGAMEMP.cpp:5284
+#: src/OGAMEMP.cpp:5287 src/OGAMEMP.cpp:5290 src/OGAMEMP.cpp:5293
+#: src/OGAMEMP.cpp:5341
 msgid "Ok"
 msgstr ""
 
 #: src/OBOX.cpp:213 src/OBOX.cpp:267 src/OFIRMIF3.cpp:250 src/OF_RESE.cpp:291
-#: src/OGAMEMP.cpp:1525 src/OGAMEMP.cpp:1626 src/OGAMEMP.cpp:2093
-#: src/OGAMEMP.cpp:2196 src/OGAMEMP.cpp:2260 src/OSPYA.cpp:364
+#: src/OGAMEMP.cpp:1526 src/OGAMEMP.cpp:1627 src/OGAMEMP.cpp:2094
+#: src/OGAMEMP.cpp:2197 src/OGAMEMP.cpp:2261 src/OSPYA.cpp:364
 #: src/OTOWNIF.cpp:1368 src/OUNITIF.cpp:1066 src/OUNITIF.cpp:1104
 msgid "Cancel"
 msgstr "Отмена"
@@ -3565,68 +3569,68 @@ msgstr "Логово Холгей"
 msgid "Ordos"
 msgstr "Орды"
 
-#: src/OGAMEMP.cpp:534
+#: src/OGAMEMP.cpp:535
 msgid "Create multiplayer session"
 msgstr "Создать многозадачную сессию"
 
-#: src/OGAMEMP.cpp:535
+#: src/OGAMEMP.cpp:536
 msgid "Session Name:"
 msgstr "Имя сессии:"
 
-#: src/OGAMEMP.cpp:536
+#: src/OGAMEMP.cpp:537
 msgid "Set Password:"
 msgstr "Установите пароль:"
 
-#: src/OGAMEMP.cpp:581 src/OGAMEMP.cpp:843
+#: src/OGAMEMP.cpp:582 src/OGAMEMP.cpp:844
 msgid "Unable to connect from lobby"
 msgstr "Невозможно соединиться из гостевой"
 
-#: src/OGAMEMP.cpp:588 src/OGAMEMP.cpp:850
+#: src/OGAMEMP.cpp:589 src/OGAMEMP.cpp:851
 msgid "Cannot initialize ENet"
 msgstr "Невозможно запустить ENet"
 
-#: src/OGAMEMP.cpp:604 src/OGAMEMP.cpp:866
+#: src/OGAMEMP.cpp:605 src/OGAMEMP.cpp:867
 msgid "Unable to retrieve leaderboard"
 msgstr "Невозможно получить список лидеров"
 
-#: src/OGAMEMP.cpp:632 src/OGAMEMP.cpp:901
+#: src/OGAMEMP.cpp:633 src/OGAMEMP.cpp:902
 msgid "Invalid game name"
 msgstr "Неверное имя игры"
 
-#: src/OGAMEMP.cpp:641 src/OGAMEMP.cpp:910
+#: src/OGAMEMP.cpp:642 src/OGAMEMP.cpp:911
 msgid "Cannot create the game"
 msgstr "Невозможно создать игру"
 
-#: src/OGAMEMP.cpp:673 src/OGAMEMP.cpp:939
+#: src/OGAMEMP.cpp:674 src/OGAMEMP.cpp:940
 msgid "Enter the game's address:"
 msgstr "Введите адрес игры:"
 
-#: src/OGAMEMP.cpp:681 src/OGAMEMP.cpp:947
+#: src/OGAMEMP.cpp:682 src/OGAMEMP.cpp:948
 msgid "Service not supported"
 msgstr "Сервис не поддерживается"
 
-#: src/OGAMEMP.cpp:1056
+#: src/OGAMEMP.cpp:1057
 msgid "Local Area Network"
 msgstr "Локальную сеть"
 
 #. TRANSLATORS: This is a button label for entering a web or IP Address for connecting to an online game
-#: src/OGAMEMP.cpp:1058
+#: src/OGAMEMP.cpp:1059
 msgid "Enter Address"
 msgstr "Введите адрес игры"
 
-#: src/OGAMEMP.cpp:1063
+#: src/OGAMEMP.cpp:1064
 msgid "Host or join a game using the local area network"
 msgstr "Принять или присоединиться к игре, используя локальную сеть"
 
-#: src/OGAMEMP.cpp:1064
+#: src/OGAMEMP.cpp:1065
 msgid "Join a game by entering an address"
 msgstr "Принять или присоединиться к игре, используя адрес"
 
-#: src/OGAMEMP.cpp:1065
+#: src/OGAMEMP.cpp:1066
 msgid "Host or join a game over the internet"
 msgstr "Принять или присоединиться к игре через Интернет"
 
-#: src/OGAMEMP.cpp:1213
+#: src/OGAMEMP.cpp:1214
 msgid ""
 "Enter your 7kfans.com/forums account credentials to continue.\n"
 "TIP: If you have just previously logged in using the same username, you can "
@@ -3636,15 +3640,15 @@ msgstr ""
 "ПОДСКАЗКА: Если вы уже входили, используя тот же логин, вы можете оставить "
 "поле пароля пустым, тогда будет использована предыдущая сессия."
 
-#: src/OGAMEMP.cpp:1214
+#: src/OGAMEMP.cpp:1215
 msgid "Username:"
 msgstr "Логин:"
 
-#: src/OGAMEMP.cpp:1215
+#: src/OGAMEMP.cpp:1216
 msgid "Password:"
 msgstr "Пароль:"
 
-#: src/OGAMEMP.cpp:1403
+#: src/OGAMEMP.cpp:1404
 msgid ""
 "It is not recommended to use this save game file name. Do you wish to "
 "continue?"
@@ -3652,11 +3656,11 @@ msgstr ""
 "Не рекомендуется использовать такое имя для сохранения. Вы желаете "
 "продолжить?"
 
-#: src/OGAMEMP.cpp:1461
+#: src/OGAMEMP.cpp:1462
 msgid "Unable to connect to 7kfans.com"
 msgstr "Нет соединения с 7kfans.com"
 
-#: src/OGAMEMP.cpp:1754
+#: src/OGAMEMP.cpp:1755
 msgid ""
 "Unable to connect to the 7kfans.com service. Verify your account information "
 "and try again."
@@ -3664,7 +3668,7 @@ msgstr ""
 "Невозможно подключиться к сервису 7kfans.com. Проверьте данные своей учетной "
 "записи и повторите попытку."
 
-#: src/OGAMEMP.cpp:1756
+#: src/OGAMEMP.cpp:1757
 #, fuzzy
 msgid ""
 "Unable to connect to the 7kfans service.\n"
@@ -3674,15 +3678,15 @@ msgstr ""
 "7kfans.com/wiki.\n"
 " (Нет Libcurl)"
 
-#: src/OGAMEMP.cpp:1945
+#: src/OGAMEMP.cpp:1946
 msgid "Unable to communicate with the network"
 msgstr "Невозможно соединиться с сетью"
 
-#: src/OGAMEMP.cpp:1948
+#: src/OGAMEMP.cpp:1949
 msgid "Trying to connect to the service provider"
 msgstr "Попытка соединения с провайдером"
 
-#: src/OGAMEMP.cpp:1963
+#: src/OGAMEMP.cpp:1964
 #, fuzzy
 msgid ""
 "There is a new version of Seven Kingdoms: Ambition at https://seven-kingdoms-"
@@ -3690,69 +3694,69 @@ msgid ""
 msgstr ""
 "Есть новая версия Seven Kingdoms: Ancient Adversaries на www.7kfans.com"
 
-#: src/OGAMEMP.cpp:2081
+#: src/OGAMEMP.cpp:2082
 msgid "Enter the game's password:"
 msgstr "Введите пароль к игре:"
 
-#: src/OGAMEMP.cpp:2088
+#: src/OGAMEMP.cpp:2089
 msgid "Attempting to connect"
 msgstr "Попытка соединения"
 
-#: src/OGAMEMP.cpp:2158
+#: src/OGAMEMP.cpp:2159
 msgid "The session you selected no longer exists."
 msgstr "Выбранная вами сессия не существует."
 
-#: src/OGAMEMP.cpp:2164
+#: src/OGAMEMP.cpp:2165
 msgid "Unable to connect"
 msgstr "Невозможно соединится"
 
-#: src/OGAMEMP.cpp:2169
+#: src/OGAMEMP.cpp:2170
 msgid "Failed to initiate connection"
 msgstr "Ошибка создания соединения"
 
-#: src/OGAMEMP.cpp:2191
+#: src/OGAMEMP.cpp:2192
 msgid "Please wait while disconnecting..."
 msgstr "Подождите пока идет разъединение..."
 
-#: src/OGAMEMP.cpp:2255
+#: src/OGAMEMP.cpp:2256
 msgid "Retrieving leaderboard"
 msgstr "Загружается список лидеров"
 
-#: src/OGAMEMP.cpp:2963 src/OGAMEMP.cpp:4879
+#: src/OGAMEMP.cpp:2969 src/OGAMEMP.cpp:4922
 msgid "?anonymous?"
 msgstr "?аноним?"
 
-#: src/OGAMEMP.cpp:3038 src/OGAMEMP.cpp:4955
+#: src/OGAMEMP.cpp:3050 src/OGAMEMP.cpp:5004
 msgid "The game host has disconnected."
 msgstr "Хост отсоединился."
 
-#: src/OGAMEMP.cpp:3103 src/OGAMEMP.cpp:5021
+#: src/OGAMEMP.cpp:3119 src/OGAMEMP.cpp:5074
 msgid "The game host has aborted the game."
 msgstr "Хост прервал игру."
 
-#: src/OGAMEMP.cpp:3408 src/OGAMEMP.cpp:5200
+#: src/OGAMEMP.cpp:3443 src/OGAMEMP.cpp:5275
 msgid "Your game version does not match the host's version."
 msgstr "Версия вашей игры не совпадает с версией хоста."
 
-#: src/OGAMEMP.cpp:3411 src/OGAMEMP.cpp:5203
+#: src/OGAMEMP.cpp:3446 src/OGAMEMP.cpp:5278
 msgid "The game you tried to join is currently full."
 msgstr "Игра к которой вы пытаетесь присоединиться на данный момент заполнена."
 
-#: src/OGAMEMP.cpp:3414 src/OGAMEMP.cpp:5206
+#: src/OGAMEMP.cpp:3449 src/OGAMEMP.cpp:5281
 msgid "The host refused to authorize your connection."
 msgstr "Хост отказал вам в авторизации."
 
-#: src/OGAMEMP.cpp:3417 src/OGAMEMP.cpp:5209
+#: src/OGAMEMP.cpp:3452 src/OGAMEMP.cpp:5284
 msgid "You cannot join the game because the host is loading a save."
 msgstr ""
 "Вы не можете присоединится к игре потому что хост загружает сохранение."
 
-#: src/OGAMEMP.cpp:3420 src/OGAMEMP.cpp:5212
+#: src/OGAMEMP.cpp:3455 src/OGAMEMP.cpp:5287
 msgid "You cannot join the game because the host is not loading a save."
 msgstr ""
 "Вы не можете присоединится к игре потому что хост не загружает сохранение."
 
-#: src/OGAMEMP.cpp:3423 src/OGAMEMP.cpp:5215
+#: src/OGAMEMP.cpp:3458 src/OGAMEMP.cpp:5290
 msgid ""
 "You cannot join the game because the saved multiplayer game you selected is "
 "different."
@@ -3760,43 +3764,43 @@ msgstr ""
 "Вы не можете присоединится к игре потому что сохранение сетевой игры "
 "отличается."
 
-#: src/OGAMEMP.cpp:3426 src/OGAMEMP.cpp:5218
+#: src/OGAMEMP.cpp:3461 src/OGAMEMP.cpp:5293
 msgid "The host refused the connection."
 msgstr "Хост отказал вам в соединении."
 
-#: src/OGAMEMP.cpp:3474 src/OGAMEMP.cpp:5266
+#: src/OGAMEMP.cpp:3509 src/OGAMEMP.cpp:5341
 msgid "The host is using a modified game which you are not running."
 msgstr "Хост использует модифицированную игру, которую вы не запускаете."
 
-#: src/OGAMEMP.cpp:4171 src/OGAMEMP.cpp:5615
+#: src/OGAMEMP.cpp:4214 src/OGAMEMP.cpp:5696
 msgid "Connection string from host is corrupted"
 msgstr "Строка соединения хоста повреждена"
 
-#: src/OGAMEMP.cpp:4178
+#: src/OGAMEMP.cpp:4221
 msgid "Cannot get random seeds from the host"
 msgstr "Невозможно получить сиды от хоста"
 
-#: src/OGAMEMP.cpp:4184
+#: src/OGAMEMP.cpp:4227
 msgid "Cannot get game configuration information from the host"
 msgstr "Невозможно получить от хоста игровую конфигурацию"
 
-#: src/OGAMEMP.cpp:4190 src/OGAMEMP.cpp:5622
+#: src/OGAMEMP.cpp:4233 src/OGAMEMP.cpp:5703
 msgid "Cannot get kingdom information from the host"
 msgstr "Невозможно получить от хоста информацию о королевстве"
 
-#: src/OGAMEMP.cpp:4196 src/OGAMEMP.cpp:5628
+#: src/OGAMEMP.cpp:4239 src/OGAMEMP.cpp:5709
 msgid "The host cannot recognize your machine."
 msgstr "Хост не может распознать ваш ПК."
 
-#: src/OGAMEMP.cpp:4202 src/OGAMEMP.cpp:5634
+#: src/OGAMEMP.cpp:4245 src/OGAMEMP.cpp:5715
 msgid "Cannot receive important information from the host"
 msgstr "Невозможно получить важную информацию от хоста"
 
-#: src/OGAMEMP.cpp:4249 src/OGAMEMP.cpp:5674
+#: src/OGAMEMP.cpp:4292 src/OGAMEMP.cpp:5755
 msgid "Some player(s) encountered errors when initializing the game."
 msgstr "Некоторый(е) игрок(и) получил(и) ошибки при запуске игры."
 
-#: src/OGAMEMP.cpp:5356 src/OGAMEMP.cpp:5515
+#: src/OGAMEMP.cpp:5431 src/OGAMEMP.cpp:5596
 #, c-format
 msgid "This multiplayer saved game needs %d human player"
 msgid_plural "This multiplayer saved game needs %d human players"
@@ -3804,7 +3808,7 @@ msgstr[0] "Для этой сохранённой сетевой игры тре
 msgstr[1] "Для этой сохранённой сетевой игры требуется %d человека,"
 msgstr[2] "Для этой сохранённой сетевой игры требуется %d человек,"
 
-#: src/OGAMEMP.cpp:5359 src/OGAMEMP.cpp:5518
+#: src/OGAMEMP.cpp:5434 src/OGAMEMP.cpp:5599
 #, c-format
 msgid "while now there is %d human player."
 msgid_plural "while now there are %d human players."
@@ -3812,11 +3816,11 @@ msgstr[0] "а сейчас в лобби находится %d человек."
 msgstr[1] "а сейчас в лобби находятся %d человека."
 msgstr[2] "а сейчас в лобби находится %d человек."
 
-#: src/OGAMEMP.cpp:5362 src/OGAMEMP.cpp:5521
+#: src/OGAMEMP.cpp:5437 src/OGAMEMP.cpp:5602
 msgid "The game cannot start."
 msgstr "Невозможно начать игру."
 
-#: src/OGAMEMP.cpp:5581
+#: src/OGAMEMP.cpp:5662
 msgid "Incorrect kingdom information received from the host."
 msgstr "Получена неверная информация о королевстве от ведущего игрока."
 
