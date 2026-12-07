@@ -32,6 +32,7 @@
 #include "COLCODE.h"
 #include "KEY.h"
 #include "OBUTT3D.h"
+#include "OGETA.h"
 #include "OIMGRES.h"
 #include "OMOUSE.h"
 #include "ONATIONA.h"
@@ -43,6 +44,7 @@
 #pragma GCC diagnostic pop
 
 #include "Ambition_coordinates.hh"
+#include "Ambition_input.hh"
 #include "Ambition_vga.hh"
 
 
@@ -50,6 +52,13 @@ namespace Ambition::UserInterface {
 
 constexpr auto PIXELS_PER_DISTANCE = 32.0 / Coordinates::SCALING_FACTOR;
 
+
+struct Scrollbar {
+  Rectangle detectionArea;
+  SlideVBar _7kaaScrollObject;
+  Button3D scrollUpButton;
+  Button3D scrollDownButton;
+};
 
 struct Section {
   std::string text;
@@ -90,7 +99,30 @@ namespace GameSetup {
 
 namespace Chat {
 
-const Rectangle AREA = Rectangle::fromPixel({ 100, 134 }, { 600, 70 });
+constexpr auto PADDING = 9;
+constexpr auto SCROLL_MARGIN = 4;
+constexpr auto DRAFT_AREA_HEIGHT = 18;
+
+Font& FONT = font_san;
+
+const Rectangle AREA = Rectangle::fromPixel({ 90, 107 }, { 620, 105 });
+const Rectangle DRAFT_AREA
+  = AREA
+  .inner(PADDING)
+  .internal({ .height = DRAFT_AREA_HEIGHT });
+const Rectangle DRAFT_TEXT_AREA = DRAFT_AREA.inner({ .left = 65 });
+const Rectangle HISTORY_AREA
+  = AREA
+  .inner(PADDING)
+  .inner({ .top = static_cast<unsigned int>(DRAFT_AREA.height()) });
+const Rectangle HISTORY_TEXT_AREA = HISTORY_AREA.inner(
+  { .right = static_cast<unsigned int>(SCROLL_BUTTON_SIZE.width + SCROLL_MARGIN) }
+);
+const unsigned int HISTORY_TEXT_LINE_SPACING = 2;
+const Rectangle HISTORY_SCROLLBAR_AREA = HISTORY_AREA.internal(
+  { .width = SCROLL_BUTTON_SIZE.width },
+  Ambition::UserInterface::HorizontalAlignment::Right
+);
 
 } // namespace Multiplayer::GameSetup::Chat
 
@@ -449,6 +481,31 @@ Size bitmapSize(
   };
 }
 
+Scrollbar& createScrollbar(
+  const Rectangle& scrollbarArea,
+  const Rectangle& detectionArea,
+  const int windowSize,
+  const int itemCount
+) {
+  auto scrollbar = new Scrollbar{detectionArea};
+
+  moveScrollbar(
+    *scrollbar,
+    scrollbarArea,
+    detectionArea,
+    windowSize,
+    itemCount
+  );
+
+  return *scrollbar;
+}
+
+void destroyScrollbar(
+  Scrollbar& scrollbar
+) {
+  delete &scrollbar;
+}
+
 bool detectMouseClick(
   const Rectangle area
 ) {
@@ -460,36 +517,104 @@ bool detectMouseClick(
   );
 }
 
+bool detectScrollbar(
+  Scrollbar& scrollbar
+) {
+  bool refreshFlag = false;
+  const auto scroll = [
+    &scrollbar,
+    &refreshFlag
+  ] (
+    const int amount
+  ) {
+    scrollbar._7kaaScrollObject.set_view_recno(
+      scrollbar._7kaaScrollObject.view_recno + amount
+    );
+    refreshFlag = true;
+  };
+
+  Input::detectScroll(
+    true,
+    scrollbar.detectionArea,
+    Input::VERTICAL_ACTIVATIONS,
+    {
+      {
+        Input::ScrollOrientation::Vertical,
+        scroll
+      }
+    },
+    [&scrollbar]() { return scrollbar._7kaaScrollObject.view_size - 1; }
+  );
+
+  if (scrollbar._7kaaScrollObject.detect() == 1) {
+    refreshFlag = true;
+  } else if (scrollbar.scrollUpButton.detect()) {
+    refreshFlag = true;
+    scroll(-1);
+  } else if (scrollbar.scrollDownButton.detect()) {
+    refreshFlag = true;
+    scroll(1);
+  }
+
+  return refreshFlag;
+}
+
+void displayScrollbar(
+  Scrollbar& scrollbar
+) {
+  const auto troughArea
+    = Rectangle{
+    .start = {
+      scrollbar._7kaaScrollObject.scrn_x1,
+      scrollbar._7kaaScrollObject.scrn_y1,
+    },
+    .end = {
+      scrollbar._7kaaScrollObject.scrn_x2,
+      scrollbar._7kaaScrollObject.scrn_y2,
+    },
+  }.inner({ .left = 2, .right = 2 });
+
+  IMGbar(
+    vga_back.buf_ptr(),
+    vga_back.buf_pitch(),
+    troughArea.start.left,
+    troughArea.start.top,
+    troughArea.end.left,
+    troughArea.end.top,
+    V_BLACK
+  );
+
+  scrollbar._7kaaScrollObject.paint();
+  scrollbar.scrollUpButton.paint();
+  scrollbar.scrollDownButton.paint();
+}
+
 void draw7kaaScrollbar(
   SlideVBar *scrollbar,
   const int _UNUSED
 ) {
-  /* Refresh the entire trough from the back buffer. */
-  vga_util.blt_buf(
-    scrollbar->scrn_x1,
-    scrollbar->scrn_y1,
-    scrollbar->scrn_x2,
-    scrollbar->scrn_y2
-  );
+  const Rectangle troughArea = {
+    { scrollbar->scrn_x1, scrollbar->scrn_y1 },
+    { scrollbar->scrn_x2, scrollbar->scrn_y2 },
+  };
+  copyBackBufferToFront(troughArea);
 
-  /* Draw the thumb. */
-  const auto thumbTop = scrollbar->rect_top();
-  const auto thumbBottom = scrollbar->rect_bottom();
-  vga_front.bar(
-    scrollbar->scrn_x1,
-    thumbTop,
-    scrollbar->scrn_x2,
-    thumbBottom,
-    VGA_YELLOW + 1
-  );
-  if (thumbBottom - thumbTop > 6) {
+  const auto thumbArea = Rectangle {
+    { scrollbar->scrn_x1, scrollbar->rect_top() },
+    { scrollbar->scrn_x2, scrollbar->rect_bottom() }
+  };
+  drawRectangle(thumbArea, VGA_YELLOW + 1);
+
+  if (thumbArea.height() > 7) {
     constexpr auto BORDER_THICKNESS = 2;
     constexpr auto DO_NOT_FILL = 0;
+    /* ::VgaBuf::d3_panel_up() and ::VgaUtil::d3_panel_up() actually do
+     * different things, so drawPanel() can't be used here. */
     vga_front.d3_panel_up(
-      scrollbar->scrn_x1,
-      thumbTop,
-      scrollbar->scrn_x2,
-      thumbBottom,
+      thumbArea.start.left,
+      thumbArea.start.top,
+      thumbArea.end.left,
+      thumbArea.end.top,
       BORDER_THICKNESS,
       DO_NOT_FILL
     );
@@ -635,6 +760,43 @@ void initScrollButton(
   );
 }
 
+int lineCount(
+  Font& font,
+  std::string_view text,
+  const Rectangle area,
+  const int lineSpacing
+) {
+  int totalLines;
+  int _unused;
+
+  font.count_line(
+    area.start.left,
+    area.start.top,
+    area.end.left,
+    area.end.top,
+    text.data(),
+    lineSpacing,
+    _unused,
+    totalLines
+  );
+
+  assume(totalLines >= 0);
+  return totalLines;
+}
+
+unsigned int linesOfTextWithin(
+  const Font& font,
+  const Rectangle& area,
+  const int lineSpacing
+) {
+  assume(lineSpacing >= 0);
+
+  return (
+    (area.height() + lineSpacing)
+    / (font.font_height + lineSpacing)
+  );
+}
+
 bool mouseCursorInArea(
   const Rectangle area
 ) {
@@ -644,6 +806,224 @@ bool mouseCursorInArea(
     area.end.left,
     area.end.top
   );
+}
+
+void moveScrollbar(
+  Scrollbar& scrollbar,
+  const Rectangle& scrollbarArea,
+  const Rectangle& detectionArea,
+  const int windowSize,
+  const int itemCount
+) {
+  scrollbar.detectionArea = detectionArea;
+
+  const auto scrollUpButtonLocation = scrollbarArea.internal(
+    SCROLL_BUTTON_SIZE,
+    HorizontalAlignment::Centre,
+    VerticalAlignment::Top
+  );
+  const auto scrollDownButtonLocation = scrollbarArea.internal(
+    SCROLL_BUTTON_SIZE,
+    HorizontalAlignment::Centre,
+    VerticalAlignment::Bottom
+  );
+
+  initScrollButton(
+    scrollbar.scrollUpButton,
+    scrollUpButtonLocation,
+    ScrollButtonDirection::Up
+  );
+  initScrollButton(
+    scrollbar.scrollDownButton,
+    scrollDownButtonLocation,
+    ScrollButtonDirection::Down
+  );
+
+  const auto troughLocation = scrollbarArea.inner(
+    {
+      .top = static_cast<unsigned int>(SCROLL_BUTTON_SIZE.height),
+      .bottom = static_cast<unsigned int>(SCROLL_BUTTON_SIZE.height),
+    }
+  );
+
+  scrollbar._7kaaScrollObject.init_scroll(
+    troughLocation.start.left,
+    troughLocation.start.top,
+    troughLocation.end.left,
+    troughLocation.end.top,
+    windowSize,
+    draw7kaaScrollbar
+  );
+  const auto maximum = std::max(0, itemCount - 1);
+  scrollbar._7kaaScrollObject.set(
+    0,
+    maximum,
+    scrollbar._7kaaScrollObject.view_recno
+      == scrollbar._7kaaScrollObject.max_view_recno()
+      ? std::clamp(
+        maximum - windowSize + scrollbar._7kaaScrollObject.scroll_type,
+        0,
+        maximum
+      ) : scrollbar._7kaaScrollObject.view_recno
+  );
+
+  updateScrollbar(scrollbar, itemCount);
+}
+
+HorizontalAlignment oppositeAlignment(
+  const HorizontalAlignment alignment
+) {
+  switch (alignment) {
+  case HorizontalAlignment::Centre:
+    return HorizontalAlignment::Centre;
+  case HorizontalAlignment::Left:
+    return HorizontalAlignment::Right;
+  case HorizontalAlignment::Right:
+    return HorizontalAlignment::Left;
+  }
+
+  assume(
+    false,
+    std::format("Invalid alignment: {}", static_cast<int>(alignment))
+  );
+}
+
+void printFieldText(
+  GetA& _7kaaField,
+  Font& font,
+  const Rectangle& area,
+  const HorizontalAlignment textAlignment
+) {
+  const auto entireTextArea = Rectangle::fromPixel(
+    { 0, 0 },
+    {
+      .width = font.text_width(_7kaaField.disp_field) + 1,
+      .height = font.max_font_height,
+    }
+  );
+  constexpr auto BITMAP_HEADER_SIZE = 4;
+  assume(
+    (BITMAP_HEADER_SIZE
+      + entireTextArea.width() * entireTextArea.height())
+    <= COMMON_DATA_BUF_SIZE
+  );
+
+  const auto drawBuffer = Vga::prepareBitmapBuffer(
+    sys.common_data_buf,
+    entireTextArea.size()
+  );
+
+  printText(
+    font,
+    _7kaaField.disp_field,
+    entireTextArea,
+    Clear::None,
+    textAlignment,
+    VerticalAlignment::Top,
+    entireTextArea,
+    drawBuffer,
+    entireTextArea.width()
+  );
+
+  /* Underline for the selected area. */
+  const Rectangle underlineArea = {
+    {
+      .left = font.text_width(_7kaaField.disp_field, _7kaaField.mark_begin()),
+      .top = font.font_height - 1,
+    },
+    {
+      .left = font.text_width(_7kaaField.disp_field, _7kaaField.mark_end()),
+      .top = font.font_height - 1,
+    },
+  };
+  IMGbar(
+    drawBuffer,
+    entireTextArea.width(),
+    underlineArea.start.left,
+    underlineArea.start.top,
+    underlineArea.end.left,
+    underlineArea.end.top,
+    V_BLACK
+  );
+
+  /* Vertical bar for the cursor. */
+  const auto cursorArea = Rectangle::fromPixel(
+    {
+      .left = font.text_width(_7kaaField.disp_field, _7kaaField.cursor_pos),
+      .top = 0
+    },
+    {
+      .width = 1,
+      .height = font.font_height
+    }
+  );
+  IMGbar(
+    drawBuffer,
+    entireTextArea.width(),
+    cursorArea.start.left,
+    cursorArea.start.top,
+    cursorArea.end.left,
+    cursorArea.end.top,
+    V_BLACK
+  );
+
+  if (!::Vga::use_back_buf) {
+    mouse.hide_area(
+      area.start.left,
+      area.start.top,
+      area.end.left,
+      area.end.top
+    );
+
+    copyBackBufferToFront(area);
+  }
+
+  auto window = entireTextArea.internal(
+    {
+      .width = std::min(area.width(), entireTextArea.width()),
+      .height = area.height()
+    },
+    oppositeAlignment(textAlignment),
+    VerticalAlignment::Top
+  );
+  auto& previousWindowLeft = _7kaaField.x_limit;
+  if (window.start.left > previousWindowLeft) {
+    const auto distance = window.start.left - previousWindowLeft;
+    window.start.left -= distance;
+    window.end.left -= distance;
+  }
+  if (window.start.left > cursorArea.start.left) {
+    previousWindowLeft = cursorArea.start.left;
+    const auto distance = window.start.left - cursorArea.start.left;
+    window.start.left -= distance;
+    window.end.left -= distance;
+  }
+  if (window.end.left < cursorArea.start.left) {
+    const auto distance = cursorArea.start.left - window.end.left;
+    window.start.left += distance;
+    window.end.left += distance;
+  }
+  previousWindowLeft = window.start.left;
+
+  const auto sourceBufferStart
+    = sys.common_data_buf
+    + window.start.top * entireTextArea.width()
+    + window.start.left;
+  memcpy(sourceBufferStart, sys.common_data_buf, BITMAP_HEADER_SIZE);
+
+  vga.active_buf->put_bitmap_area_trans(
+    area.start.left,
+    area.start.top,
+    sourceBufferStart,
+    0,
+    0,
+    window.width() - 1,
+    window.height() - 1
+  );
+
+  if (!::Vga::use_back_buf) {
+    mouse.show_area();
+  }
 }
 
 void printParagraph(
@@ -714,7 +1094,9 @@ void printText(
   const Clear clear,
   const HorizontalAlignment horizontalAlignment,
   const VerticalAlignment verticalAlignment,
-  const Rectangle& bounds
+  const Rectangle& bounds,
+  char* const destination,
+  const int destinationPitch
 ) {
   const auto sections = processCodes(text);
 
@@ -766,10 +1148,10 @@ void printText(
   const auto withinBounds = bounds.contains(drawArea);
   const auto drawBuffer
     = withinBounds
-    ? vga.active_buf->buf_ptr(drawArea.start.left, drawArea.start.top)
+    ? (destination + destinationPitch * drawArea.start.top + drawArea.start.left)
     : Vga::prepareBitmapBuffer(sys.common_data_buf, drawArea.size());
   const auto bufferPitch
-    = withinBounds ? vga.active_buf->buf_pitch() : drawArea.width();
+    = withinBounds ? destinationPitch : drawArea.width();
 
   auto printArea = Rectangle::fromPixel(
     { .left = 0, .top = 0 },
@@ -825,7 +1207,9 @@ void printText(
       inside.size()
     );
 
-    vga.active_buf->put_bitmap_area_trans(
+    IMGbltAreaTrans(
+      destination,
+      destinationPitch,
       drawArea.start.left,
       drawArea.start.top,
       sys.common_data_buf,
@@ -848,6 +1232,32 @@ void resetState(
   buildingMenu = BuildingMenu::_7kaa;
   reportType = -1;
   selected7kaaFirmOrTownRecordNumber = 0;
+}
+
+int scrollbarPosition(
+  const Scrollbar& scrollbar
+) {
+  return scrollbar._7kaaScrollObject.view_recno;
+}
+
+void updateScrollbar(
+  Scrollbar& scrollbar,
+  const int itemCount
+) {
+  const auto maximum = std::max(0, itemCount - 1);
+  scrollbar._7kaaScrollObject.set(
+    0,
+    maximum,
+    scrollbar._7kaaScrollObject.view_recno
+      == scrollbar._7kaaScrollObject.max_view_recno()
+      ? std::clamp(
+        (maximum
+          - scrollbar._7kaaScrollObject.view_size
+          + scrollbar._7kaaScrollObject.scroll_type),
+        0,
+        maximum
+      ) : scrollbar._7kaaScrollObject.view_recno
+  );
 }
 
 

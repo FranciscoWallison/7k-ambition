@@ -1,7 +1,7 @@
 /*
  * Seven Kingdoms: Ambition
  *
- * Copyright 2025 Tim Sviridov
+ * Copyright 2025–2026 Tim Sviridov
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -148,6 +148,12 @@ const std::vector<Activation> EXTENDED_ACTIVATIONS = {
   ACTIVATION_KEY_DOWN,
   ACTIVATION_KEY_LEFT_PAGE_UP,
   ACTIVATION_KEY_RIGHT_PAGE_DOWN,
+};
+const std::vector<Activation> VERTICAL_ACTIVATIONS = {
+  ACTIVATION_KEY_UP,
+  ACTIVATION_KEY_DOWN,
+  ACTIVATION_KEY_PAGE_UP,
+  ACTIVATION_KEY_PAGE_DOWN,
 };
 
 

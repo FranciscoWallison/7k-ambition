@@ -12,9 +12,13 @@ speaking, considered to be the player's experience.
 
 ### Added
 
+- Multiplayer lobby chat history is now scrollable, keeping all message history
+  since joining.
 - Show player status changes (joined, left, ready, etc.) messages in the
   multiplayer lobby chat.
 - Multiplayer lobby chat history is now sent to players joining the game.
+- Multiplayer lobby chat messages now show the time they were sent.  (Only from
+  Ambition clients—connected 7kaa clients will not send times.)
 
 ### Fixed
 
@@ -33,6 +37,7 @@ speaking, considered to be the player's experience.
 - Changed the default waypoint type to no-action, unless you are clicking onto a
   building.  This avoids the issue of setting waypoints or rally points onto an
   empty area, but then the result changing if a building is built there later.
+- Allow typing longer chat messages (up to 1023) in the multiplayer lobby.
 - Show a more understandable message when joining a multiplayer game with
   different config.txt settings, including the location of the file to change.
 

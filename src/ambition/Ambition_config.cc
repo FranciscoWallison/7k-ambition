@@ -794,20 +794,16 @@ int runSelectionScreen(
         );
 
         if (resetDescriptionScroll) {
-          int linesThatFitCount;
-          int totalLineCount;
-          font_std.count_line(
-            UserInterface::SelectionListScreen::Description::TEXT.start.left,
-            UserInterface::SelectionListScreen::Description::TEXT.start.top,
-            UserInterface::SelectionListScreen::Description::TEXT.end.left,
-            UserInterface::SelectionListScreen::Description::TEXT.end.top,
-            options[selected].second.c_str(),
-            LINE_SPACING,
-            linesThatFitCount,
-            totalLineCount
+          descriptionScrollbar.set(
+            0,
+            UserInterface::lineCount(
+              font_std,
+              options[selected].second,
+              UserInterface::SelectionListScreen::Description::TEXT,
+              LINE_SPACING
+            ) - 1,
+            0
           );
-
-          descriptionScrollbar.set(0, totalLineCount - 1, 0);
           resetDescriptionScroll = false;
         }
         descriptionScrollbar.paint();

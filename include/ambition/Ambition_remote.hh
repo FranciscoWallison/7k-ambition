@@ -25,6 +25,7 @@
 
 #pragma once
 
+#include <chrono>
 #include <string>
 #include <vector>
 
@@ -35,14 +36,48 @@ namespace Ambition {
 
 namespace Remote {
 
+typedef uint16_t ChatMessageChecksum;
+
 struct LobbyChatMessage {
   std::string sender;
+  bool hasMultipartHeader;
+  std::vector<std::string> fragments;
+
+  uint8_t partialIdentifier;
+  ChatMessageChecksum checksum;
+  unsigned int lineCount = 0;
   std::string contents;
+
+  bool completed() const;
+  void rebuildContents();
+  bool testChecksum() const;
+
+private:
+  std::string rawContents() const;
 };
 
 
-std::vector<LobbyChatMessage> decode7kaaMessageList(
-  DynArray& _7kaaMessageList
+void decode7kaaMessageList(
+  DynArray& _7kaaMessageList,
+  std::vector<LobbyChatMessage>& lobbyChatMessages
+);
+
+std::chrono::hh_mm_ss<std::chrono::minutes> extractSenderTimestamp(
+  std::string_view sender
+);
+
+bool messageIsPlayerNotification(
+  std::string_view sender,
+  std::string_view contents
+);
+
+bool messageIsPlayerNotification(
+  std::string_view sender,
+  std::string_view contents
+);
+
+unsigned int messagesTotalLineCount(
+  const std::vector<Ambition::Remote::LobbyChatMessage>& messageList
 );
 
 } // namespace Ambition::Remote
@@ -51,15 +86,20 @@ void printSyncError();
 
 namespace Remote {
 
+bool senderHasTimestamp(
+  std::string_view sender
+);
+
 void sendLobbyChatHistory(
   const int _7kaaPlayerId,
-  DynArray& messageList
+  std::vector<LobbyChatMessage>& lobbyChatMessages
 );
 
 void sendLobbyChatMessage(
   const std::string from,
   const std::string contents,
-  DynArray& messageList
+  const uint32_t destination,
+  std::vector<LobbyChatMessage>& messageList
 );
 
 } // namespace Ambition::Remote

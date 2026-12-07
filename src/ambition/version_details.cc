@@ -24,8 +24,10 @@ std::vector<VersionUpdates> getVersionDetails(
       {
         .heading = HEADING_ADDED,
         .items = {
+          _("Multiplayer lobby chat history is now scrollable, keeping all message history since joining."),
           _("Show player status changes (joined, left, ready, etc.) messages in the multiplayer lobby chat."),
           _("Multiplayer lobby chat history is now sent to players joining the game."),
+          _("Multiplayer lobby chat messages now show the time they were sent.  (Only from Ambition clients—connected 7kaa clients will not send times.)"),
         },
       },
       {
@@ -41,6 +43,7 @@ std::vector<VersionUpdates> getVersionDetails(
         .heading = HEADING_CHANGED,
         .items = {
           _("Changed the default waypoint type to no-action, unless you are clicking onto a building.  This avoids the issue of setting waypoints or rally points onto an empty area, but then the result changing if a building is built there later."),
+          _("Allow typing longer chat messages (up to 1023) in the multiplayer lobby."),
           _("Show a more understandable message when joining a multiplayer game with different config.txt settings, including the location of the file to change."),
         },
       },

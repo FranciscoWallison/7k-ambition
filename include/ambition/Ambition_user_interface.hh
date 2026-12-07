@@ -27,6 +27,7 @@
 
 #include "COLOR.h"
 #include "OFONT.h"
+#include "OVGA.h"
 
 #include <vector>
 
@@ -34,6 +35,7 @@
 
 class Button3D;
 class Font;
+class GetA;
 class SlideVBar;
 
 
@@ -182,6 +184,8 @@ struct Rectangle {
   ) const;
 };
 
+struct Scrollbar;
+
 
 constexpr Size BUTTON_SIZE = {
   .width = 46,
@@ -234,7 +238,15 @@ namespace GameSetup {
 
 namespace Chat {
 
+extern Font& FONT;
+
 extern const Rectangle AREA;
+extern const Rectangle DRAFT_AREA;
+extern const Rectangle DRAFT_TEXT_AREA;
+extern const Rectangle HISTORY_AREA;
+extern const Rectangle HISTORY_TEXT_AREA;
+extern const unsigned int HISTORY_TEXT_LINE_SPACING;
+extern const Rectangle HISTORY_SCROLLBAR_AREA;
 
 } // namespace Multiplayer::GameSetup::Chat
 
@@ -543,8 +555,27 @@ Size bitmapSize(
   const char* bitmap
 );
 
+Scrollbar& createScrollbar(
+  const Rectangle& scrollbarArea,
+  const Rectangle& detectionArea,
+  const int windowSize,
+  const int itemCount
+);
+
+void destroyScrollbar(
+  Scrollbar& scrollbar
+);
+
 bool detectMouseClick(
   const Rectangle area
+);
+
+bool detectScrollbar(
+  Scrollbar& scrollbar
+);
+
+void displayScrollbar(
+  Scrollbar& scrollbar
 );
 
 void draw7kaaScrollbar(
@@ -586,8 +617,40 @@ void initScrollButton(
   const ScrollButtonDirection direction
 );
 
+int lineCount(
+  Font& font,
+  std::string_view text,
+  const Rectangle area,
+  const int lineSpacing = 2
+);
+
+unsigned int linesOfTextWithin(
+  const Font& font,
+  const Rectangle& area,
+  const int lineSpacing = 2
+);
+
 bool mouseCursorInArea(
   const Rectangle area
+);
+
+void moveScrollbar(
+  Scrollbar& scrollbar,
+  const Rectangle& scrollbarArea,
+  const Rectangle& detectionArea,
+  const int windowSize,
+  const int itemCount
+);
+
+HorizontalAlignment oppositeAlignment(
+  const HorizontalAlignment alignment
+);
+
+void printFieldText(
+  GetA& _7kaaField,
+  Font& font,
+  const Rectangle& area,
+  const HorizontalAlignment textAlignment = HorizontalAlignment::Left
 );
 
 void printParagraph(
@@ -608,10 +671,21 @@ void printText(
   const Clear clear = Clear::None,
   const HorizontalAlignment horizontalAlignment = HorizontalAlignment::Left,
   const VerticalAlignment verticalAlignment = VerticalAlignment::Top,
-  const Rectangle& bounds = BOUNDS
+  const Rectangle& bounds = BOUNDS,
+  char* const destination = vga.active_buf->buf_ptr(),
+  const int destinationPitch = vga.active_buf->buf_pitch()
 );
 
 void resetState(
+);
+
+int scrollbarPosition(
+  const Scrollbar& scrollbar
+);
+
+void updateScrollbar(
+  Scrollbar& scrollbar,
+  const int itemCount
 );
 
 } // namespace Ambition::UserInterface

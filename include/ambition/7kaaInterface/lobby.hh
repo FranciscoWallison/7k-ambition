@@ -28,6 +28,7 @@
 #include <string>
 
 class DynArray;
+class GetA;
 
 
 namespace _7kaaAmbitionInterface::Lobby {
@@ -55,9 +56,30 @@ bool configFlagsMatch(
   const bool _7kaaCalculation
 );
 
+void deinitialiseChatMessaging(
+);
+
+bool detectChatMessaging(
+);
+
+void detectMessageField(
+  GetA& _7kaaInputField,
+  const unsigned int keyCode,
+  long& refreshFlag
+);
+
 void displayChatMessages(
   DynArray& _7kaaMessageList,
   long& refreshFlag
+);
+
+void displayMessageField(
+  GetA& _7kaaInputField,
+  long& refreshFlag
+);
+
+void initialiseChatMessaging(
+  GetA& _7kaaInputField
 );
 
 void removePlayerName(
@@ -65,20 +87,17 @@ void removePlayerName(
 );
 
 void sendChatHistory(
-  const int _7kaaPlayerId,
-  DynArray& _7kaaMessageList
+  const unsigned int _7kaaPlayerId
 );
 
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
   const unsigned int _7kaaPlayerId,
-  DynArray& _7kaaMessageList,
   long& refreshFlag
 );
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
   const std::string name,
-  DynArray& _7kaaMessageList,
   long& refreshFlag
 );
 
