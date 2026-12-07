@@ -43,6 +43,7 @@
 #pragma GCC diagnostic pop
 
 #include "Ambition_coordinates.hh"
+#include "Ambition_input.hh"
 #include "Ambition_vga.hh"
 
 
@@ -50,6 +51,13 @@ namespace Ambition::UserInterface {
 
 constexpr auto PIXELS_PER_DISTANCE = 32.0 / Coordinates::SCALING_FACTOR;
 
+
+struct Scrollbar {
+  Rectangle detectionArea;
+  SlideVBar _7kaaScrollObject;
+  Button3D scrollUpButton;
+  Button3D scrollDownButton;
+};
 
 struct Section {
   std::string text;
@@ -449,6 +457,31 @@ Size bitmapSize(
   };
 }
 
+Scrollbar& createScrollbar(
+  const Rectangle& scrollbarArea,
+  const Rectangle& detectionArea,
+  const int windowSize,
+  const int itemCount
+) {
+  auto scrollbar = new Scrollbar{detectionArea};
+
+  moveScrollbar(
+    *scrollbar,
+    scrollbarArea,
+    detectionArea,
+    windowSize,
+    itemCount
+  );
+
+  return *scrollbar;
+}
+
+void destroyScrollbar(
+  Scrollbar& scrollbar
+) {
+  delete &scrollbar;
+}
+
 bool detectMouseClick(
   const Rectangle area
 ) {
@@ -458,6 +491,56 @@ bool detectMouseClick(
     area.end.left,
     area.end.top
   );
+}
+
+bool detectScrollbar(
+  Scrollbar& scrollbar
+) {
+  bool refreshFlag = false;
+  const auto scroll = [
+    &scrollbar,
+    &refreshFlag
+  ] (
+    const int amount
+  ) {
+    scrollbar._7kaaScrollObject.set_view_recno(
+      scrollbar._7kaaScrollObject.view_recno + amount
+    );
+    refreshFlag = true;
+  };
+
+  Input::detectScroll(
+    true,
+    scrollbar.detectionArea,
+    Input::VERTICAL_ACTIVATIONS,
+    {
+      {
+        Input::ScrollOrientation::Vertical,
+        scroll
+      }
+    },
+    [&scrollbar]() { return scrollbar._7kaaScrollObject.view_size - 1; }
+  );
+
+  if (scrollbar._7kaaScrollObject.detect() == 1) {
+    refreshFlag = true;
+  } else if (scrollbar.scrollUpButton.detect()) {
+    refreshFlag = true;
+    scroll(-1);
+  } else if (scrollbar.scrollDownButton.detect()) {
+    refreshFlag = true;
+    scroll(1);
+  }
+
+  return refreshFlag;
+}
+
+void displayScrollbar(
+  Scrollbar& scrollbar
+) {
+  scrollbar._7kaaScrollObject.paint();
+  scrollbar.scrollUpButton.paint();
+  scrollbar.scrollDownButton.paint();
 }
 
 void draw7kaaScrollbar(
@@ -670,6 +753,68 @@ bool mouseCursorInArea(
   );
 }
 
+void moveScrollbar(
+  Scrollbar& scrollbar,
+  const Rectangle& scrollbarArea,
+  const Rectangle& detectionArea,
+  const int windowSize,
+  const int itemCount
+) {
+  scrollbar.detectionArea = detectionArea;
+
+  const auto scrollUpButtonLocation = scrollbarArea.internal(
+    SCROLL_BUTTON_SIZE,
+    HorizontalAlignment::Centre,
+    VerticalAlignment::Top
+  );
+  const auto scrollDownButtonLocation = scrollbarArea.internal(
+    SCROLL_BUTTON_SIZE,
+    HorizontalAlignment::Centre,
+    VerticalAlignment::Bottom
+  );
+
+  initScrollButton(
+    scrollbar.scrollUpButton,
+    scrollUpButtonLocation,
+    ScrollButtonDirection::Up
+  );
+  initScrollButton(
+    scrollbar.scrollDownButton,
+    scrollDownButtonLocation,
+    ScrollButtonDirection::Down
+  );
+
+  const auto troughLocation = scrollbarArea.inner(
+    {
+      .top = static_cast<unsigned int>(SCROLL_BUTTON_SIZE.height),
+      .bottom = static_cast<unsigned int>(SCROLL_BUTTON_SIZE.height),
+    }
+  );
+
+  scrollbar._7kaaScrollObject.init_scroll(
+    troughLocation.start.left,
+    troughLocation.start.top,
+    troughLocation.end.left,
+    troughLocation.end.top,
+    windowSize,
+    draw7kaaScrollbar
+  );
+  const auto maximum = std::max(0, itemCount - 1);
+  scrollbar._7kaaScrollObject.set(
+    0,
+    maximum,
+    scrollbar._7kaaScrollObject.view_recno
+      == scrollbar._7kaaScrollObject.max_view_recno()
+      ? std::clamp(
+        maximum - windowSize + scrollbar._7kaaScrollObject.scroll_type,
+        0,
+        maximum
+      ) : scrollbar._7kaaScrollObject.view_recno
+  );
+
+  updateScrollbar(scrollbar, itemCount);
+}
+
 void printParagraph(
   Font& font,
   const std::string text,
@@ -872,6 +1017,32 @@ void resetState(
   buildingMenu = BuildingMenu::_7kaa;
   reportType = -1;
   selected7kaaFirmOrTownRecordNumber = 0;
+}
+
+int scrollbarPosition(
+  const Scrollbar& scrollbar
+) {
+  return scrollbar._7kaaScrollObject.view_recno;
+}
+
+void updateScrollbar(
+  Scrollbar& scrollbar,
+  const int itemCount
+) {
+  const auto maximum = std::max(0, itemCount - 1);
+  scrollbar._7kaaScrollObject.set(
+    0,
+    maximum,
+    scrollbar._7kaaScrollObject.view_recno
+      == scrollbar._7kaaScrollObject.max_view_recno()
+      ? std::clamp(
+        (maximum
+          - scrollbar._7kaaScrollObject.view_size
+          + scrollbar._7kaaScrollObject.scroll_type),
+        0,
+        maximum
+      ) : scrollbar._7kaaScrollObject.view_recno
+  );
 }
 
 

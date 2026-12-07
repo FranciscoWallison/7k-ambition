@@ -182,6 +182,8 @@ struct Rectangle {
   ) const;
 };
 
+struct Scrollbar;
+
 
 constexpr Size BUTTON_SIZE = {
   .width = 46,
@@ -543,8 +545,27 @@ Size bitmapSize(
   const char* bitmap
 );
 
+Scrollbar& createScrollbar(
+  const Rectangle& scrollbarArea,
+  const Rectangle& detectionArea,
+  const int windowSize,
+  const int itemCount
+);
+
+void destroyScrollbar(
+  Scrollbar& scrollbar
+);
+
 bool detectMouseClick(
   const Rectangle area
+);
+
+bool detectScrollbar(
+  Scrollbar& scrollbar
+);
+
+void displayScrollbar(
+  Scrollbar& scrollbar
 );
 
 void draw7kaaScrollbar(
@@ -597,6 +618,14 @@ bool mouseCursorInArea(
   const Rectangle area
 );
 
+void moveScrollbar(
+  Scrollbar& scrollbar,
+  const Rectangle& scrollbarArea,
+  const Rectangle& detectionArea,
+  const int windowSize,
+  const int itemCount
+);
+
 void printParagraph(
   Font& font,
   const std::string text,
@@ -619,6 +648,15 @@ void printText(
 );
 
 void resetState(
+);
+
+int scrollbarPosition(
+  const Scrollbar& scrollbar
+);
+
+void updateScrollbar(
+  Scrollbar& scrollbar,
+  const int itemCount
 );
 
 } // namespace Ambition::UserInterface
