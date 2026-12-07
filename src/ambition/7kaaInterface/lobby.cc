@@ -43,6 +43,7 @@
 
 namespace _7kaaAmbitionInterface::Lobby {
 
+constexpr auto REFRESH_MESSAGES_AREA = 0x1 << 1;
 const std::map<
   PlayerStatusTransition,
   std::string
@@ -80,6 +81,12 @@ const std::map<
 };
 
 
+std::map<
+  unsigned int,
+  std::string
+> playerNames;
+
+
 std::string checksumMismatchMessage(
   const std::string _7kaaCalculation
 ) {
@@ -110,27 +117,32 @@ bool configFlagsMatch(
 }
 
 void displayChatMessages(
-  DynArray& messageList,
+  DynArray& _7kaaMessageList,
   long& refreshFlag
 ) {
   if (!Ambition::config.enhancementsAvailable()) {
     return;
   }
 
-  constexpr auto REFRESH_MESSAGES_AREA = 0x2;
   if (!(refreshFlag & REFRESH_MESSAGES_AREA)) {
     return;
   }
 
   Ambition::Vga::displayLobbyChat(
-    Ambition::Remote::decode7kaaMessageList(messageList)
+    Ambition::Remote::decode7kaaMessageList(_7kaaMessageList)
   );
   refreshFlag &= ~REFRESH_MESSAGES_AREA;
 }
 
+void removePlayerName(
+  const unsigned int _7kaaPlayerId
+) {
+  playerNames.erase(_7kaaPlayerId);
+}
+
 void sendChatHistory(
   const int _7kaaPlayerId,
-  DynArray& messageList
+  DynArray& _7kaaMessageList
 ) {
   if (!Ambition::config.enhancementsAvailable()) {
     return;
@@ -140,23 +152,26 @@ void sendChatHistory(
     return;
   }
 
-  Ambition::Remote::sendLobbyChatHistory(_7kaaPlayerId, messageList);
+  Ambition::Remote::sendLobbyChatHistory(_7kaaPlayerId, _7kaaMessageList);
 }
 
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
-  const int _7kaaPlayerId,
-  DynArray& messageList,
+  const unsigned int _7kaaPlayerId,
+  DynArray& _7kaaMessageList,
   long& refreshFlag
 ) {
-  const auto _7kaaPlayer = mp_obj.search_player(_7kaaPlayerId);
-  const auto name = _7kaaPlayer ? _7kaaPlayer->name : "A player";
-  sendPlayerNotification(transition, name, messageList, refreshFlag);
+  const auto nameIterator = playerNames.find(_7kaaPlayerId);
+  const auto name
+    = nameIterator != playerNames.cend()
+    ? nameIterator->second
+    : _("{unknown player}");
+  sendPlayerNotification(transition, name, _7kaaMessageList, refreshFlag);
 }
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
   const std::string name,
-  DynArray& messageList,
+  DynArray& _7kaaMessageList,
   long& refreshFlag
 ) {
   if (!Ambition::config.enhancementsAvailable()) {
@@ -171,9 +186,16 @@ void sendPlayerNotification(
   Ambition::Remote::sendLobbyChatMessage(
     format("<%s", name.c_str()),
     PLAYER_STATUS_TRANSITION_MESSAGES.at(transition),
-    messageList,
-    refreshFlag
+    _7kaaMessageList
   );
+  refreshFlag |= REFRESH_MESSAGES_AREA;
+}
+
+void setPlayerName(
+  const unsigned int _7kaaPlayerId,
+  const std::string name
+) {
+  playerNames.insert_or_assign(_7kaaPlayerId, name);
 }
 
 std::string versionMismatchMessage(

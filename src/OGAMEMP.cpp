@@ -3050,6 +3050,7 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 				// inform clients of player disconnection
 
 				Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Disconnected, from, messageList, mRefreshFlag);
+				Ambition::Lobby::removePlayerName(from);
 
 				MpStructPlayerDisconnect msgDisconnect(from);
 				mp_obj.send(BROADCAST_PID, &msgDisconnect, sizeof(msgDisconnect));
@@ -3244,6 +3245,7 @@ int Game::mp_select_option(NewNationPara *nationPara, int *mpPlayerCount)
 							}
 
 							Ambition::Lobby::sendChatHistory(from, messageList);
+							Ambition::Lobby::setPlayerName(from, newPlayerMsg->name);
 							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Connected, newPlayerMsg->name, messageList, mRefreshFlag);
 
 							MpStructVersionChecksum msgVerCksum(config_adv.checksum);
@@ -4991,6 +4993,7 @@ int Game::mp_select_load_option(char *fileName)
 				// inform clients of player disconnection
 
 				Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Disconnected, from, messageList, mRefreshFlag);
+				Ambition::Lobby::removePlayerName(from);
 
 				MpStructPlayerDisconnect msgDisconnect(from);
 				mp_obj.send(BROADCAST_PID, &msgDisconnect, sizeof(msgDisconnect));
@@ -5171,6 +5174,7 @@ int Game::mp_select_load_option(char *fileName)
 							}
 
 							Ambition::Lobby::sendChatHistory(from, messageList);
+							Ambition::Lobby::setPlayerName(from, newPlayerMsg->name);
 							Ambition::Lobby::sendPlayerNotification(Ambition::Lobby::PlayerStatusTransition::Connected, newPlayerMsg->name, messageList, mRefreshFlag);
 
 							MpStructVersionChecksum msgVerCksum(config_adv.checksum);

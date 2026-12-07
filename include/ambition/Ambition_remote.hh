@@ -42,7 +42,7 @@ struct LobbyChatMessage {
 
 
 std::vector<LobbyChatMessage> decode7kaaMessageList(
-  DynArray& messageList
+  DynArray& _7kaaMessageList
 );
 
 } // namespace Ambition::Remote
@@ -59,8 +59,7 @@ void sendLobbyChatHistory(
 void sendLobbyChatMessage(
   const std::string from,
   const std::string contents,
-  DynArray& messageList,
-  long& refreshFlag
+  DynArray& messageList
 );
 
 } // namespace Ambition::Remote

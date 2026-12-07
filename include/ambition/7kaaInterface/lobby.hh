@@ -56,26 +56,35 @@ bool configFlagsMatch(
 );
 
 void displayChatMessages(
-  DynArray& messageList,
+  DynArray& _7kaaMessageList,
   long& refreshFlag
+);
+
+void removePlayerName(
+  const unsigned int _7kaaPlayerId
 );
 
 void sendChatHistory(
   const int _7kaaPlayerId,
-  DynArray& messageList
+  DynArray& _7kaaMessageList
 );
 
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
-  const int _7kaaPlayerId,
-  DynArray& messageList,
+  const unsigned int _7kaaPlayerId,
+  DynArray& _7kaaMessageList,
   long& refreshFlag
 );
 void sendPlayerNotification(
   const PlayerStatusTransition transition,
   const std::string name,
-  DynArray& messageList,
+  DynArray& _7kaaMessageList,
   long& refreshFlag
+);
+
+void setPlayerName(
+  const unsigned int _7kaaPlayerId,
+  const std::string name
 );
 
 std::string versionMismatchMessage(
