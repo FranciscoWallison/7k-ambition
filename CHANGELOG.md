@@ -10,6 +10,9 @@ speaking, considered to be the player's experience.
 
 ## [Unreleased]
 
+
+## [3.2.15] — 2026-12-07
+
 ### Added
 
 - Multiplayer lobby chat history is now scrollable, keeping all message history
