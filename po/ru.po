@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 18:29+1000\n"
-"PO-Revision-Date: 2026-12-07 18:17+1000\n"
+"PO-Revision-Date: 2026-12-07 18:37+1000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -74,21 +74,20 @@ msgstr "(слишком близко)"
 #. * the multiplayer lobby.
 #: src/ambition/7kaaInterface/lobby.cc:62
 msgid "attempted to join the game, but has a mismatching version.>"
-msgstr ""
+msgstr "питался/ась присоединиться к игре, но имеет несовместимую версию.>"
 
 #: src/ambition/7kaaInterface/lobby.cc:66
-#, fuzzy
 msgid "was unable to join the game, because it is already full.>"
-msgstr ""
-"Вы не можете присоединится к игре потому что хост загружает сохранение."
+msgstr "не смог/ла присоединиться к игре потому, что она уже полна.>"
 
 #: src/ambition/7kaaInterface/lobby.cc:70
 msgid "attempted to join the game, but did not provide the correct password.>"
 msgstr ""
+"питался/ась присоединиться к игре, но не поставил/а правильный пароль.>"
 
 #: src/ambition/7kaaInterface/lobby.cc:72
 msgid "joined the game.>"
-msgstr ""
+msgstr "присоединился/ась к игре.>"
 
 #: src/ambition/7kaaInterface/lobby.cc:75
 msgid "attempted to join the game, but did not choose a save file.>"
@@ -105,21 +104,20 @@ msgid "attempted to join the game, but did not choose a matching save file.>"
 msgstr ""
 
 #: src/ambition/7kaaInterface/lobby.cc:85
-#, fuzzy
 msgid "has left the game.>"
-msgstr "Невозможно создать игру"
+msgstr "покинул/а игру.>"
 
 #: src/ambition/7kaaInterface/lobby.cc:86
 msgid "is ready to start.>"
-msgstr ""
+msgstr "готов/а начать.>"
 
 #: src/ambition/7kaaInterface/lobby.cc:87
 msgid "is no longer ready to start.>"
-msgstr ""
+msgstr "сейчас не готов/а начать.>"
 
 #: src/ambition/7kaaInterface/lobby.cc:287
 msgid "{unknown player}"
-msgstr ""
+msgstr "{неизвестный игрок-человек}"
 
 #: src/ambition/7kaaInterface/score.cc:104
 #, c-format
