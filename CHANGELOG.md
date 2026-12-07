@@ -31,6 +31,7 @@ speaking, considered to be the player's experience.
   default to your last-used civilisation, the same way that singleplayer does.
 - Fixed the printing of the path separator (/ instead of \) in the path of the
   config file in the version mismatch message on Windows.
+- Minor fixes to Russian translation.
 
 ### Changed
 

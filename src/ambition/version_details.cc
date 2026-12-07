@@ -37,6 +37,7 @@ std::vector<VersionUpdates> getVersionDetails(
           _("Show the correct error message about the config.txt file settings, instead of a version mismatch, when the version matches but there are no config.txt settings changes."),
           _("Fixed the multiplayer default civilisation always being Maya.  It will now default to your last-used civilisation, the same way that singleplayer does."),
           _("Fixed the printing of the path separator (/ instead of \\) in the path of the config file in the version mismatch message on Windows."),
+          _("Minor fixes to Russian translation."),
         },
       },
       {
