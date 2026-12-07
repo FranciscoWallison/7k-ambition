@@ -656,6 +656,8 @@ void printParagraph(
   const VerticalAlignment verticalAlignment,
   const int linesToSkip
 ) {
+  assume(linesToSkip >= 0);
+
   const auto justification = _7kaaJustification(horizontalAlignment);
 
   font.put_paragraph(
