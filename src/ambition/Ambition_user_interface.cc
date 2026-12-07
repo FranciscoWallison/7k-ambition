@@ -562,6 +562,28 @@ bool detectScrollbar(
 void displayScrollbar(
   Scrollbar& scrollbar
 ) {
+  const auto troughArea
+    = Rectangle{
+    .start = {
+      scrollbar._7kaaScrollObject.scrn_x1,
+      scrollbar._7kaaScrollObject.scrn_y1,
+    },
+    .end = {
+      scrollbar._7kaaScrollObject.scrn_x2,
+      scrollbar._7kaaScrollObject.scrn_y2,
+    },
+  }.inner({ .left = 2, .right = 2 });
+
+  IMGbar(
+    vga_back.buf_ptr(),
+    vga_back.buf_pitch(),
+    troughArea.start.left,
+    troughArea.start.top,
+    troughArea.end.left,
+    troughArea.end.top,
+    V_BLACK
+  );
+
   scrollbar._7kaaScrollObject.paint();
   scrollbar.scrollUpButton.paint();
   scrollbar.scrollDownButton.paint();
