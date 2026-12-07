@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 19:48+1000\n"
+"POT-Creation-Date: 2026-12-07 18:27+1000\n"
 "PO-Revision-Date: 2026-12-07 18:17+1000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -325,6 +325,14 @@ msgstr ""
 msgid "WHAT'S NEW"
 msgstr "Новые функции и возможности"
 
+#: src/ambition/Ambition_remote.cc:122
+msgid "{message corrupted}"
+msgstr ""
+
+#: src/ambition/Ambition_remote.cc:156
+msgid "{missing part}"
+msgstr ""
+
 #: src/ambition/Ambition_serialisation.cc:83 src/OGFILEA.cpp:707
 msgid "File Date"
 msgstr "Время файла"
@@ -341,6 +349,17 @@ msgstr ""
 #: src/ambition/Ambition_trade.cc:148
 msgid "Caravan is idle."
 msgstr "Караван стоит без дела."
+
+#. TRANSLATORS: … Your config.txt file can be found here: <config
+#. * directory path and path separator>config.txt …
+#. * The name of the file—config.txt—does not change with language.
+#: src/ambition/Ambition_vga.cc:306
+#, c-format
+msgid ""
+"Your config.txt settings do not match the host's.\n"
+"Your config.txt file can be found here: %sconfig.txt\n"
+"(The path has been copied to your clipboard.)"
+msgstr ""
 
 # data/resource/help.res:377
 #: src/ambition/Ambition_vga.cc:392
@@ -694,6 +713,80 @@ msgstr "Удалено"
 #: src/ambition/version_details.cc
 msgid "Preview Version -- not yet released"
 msgstr "Предварительная версия — ещё не выпущена"
+
+#: src/ambition/version_details.cc
+msgid ""
+"Multiplayer lobby chat history is now scrollable, keeping all message "
+"history since joining."
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid ""
+"Show player status changes (joined, left, ready, etc.) messages in the "
+"multiplayer lobby chat."
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid "Multiplayer lobby chat history is now sent to players joining the game."
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid ""
+"Multiplayer lobby chat messages now show the time they were sent.  (Only "
+"from Ambition clients—connected 7kaa clients will not send times.)"
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid ""
+"Fixed Ships moving up to but not entering Harbours when given a waypoint on "
+"top of a Harbour."
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid ""
+"Show the correct error message about the config.txt file settings, instead "
+"of a version mismatch, when the version matches but there are no config.txt "
+"settings changes."
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid ""
+"Fixed the multiplayer default civilisation always being Maya.  It will now "
+"default to your last-used civilisation, the same way that singleplayer does."
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid ""
+"Fixed the printing of the path separator (/ instead of \\) in the path of "
+"the config file in the version mismatch message on Windows."
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid "Minor fixes to Russian translation."
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid ""
+"Changed the default waypoint type to no-action, unless you are clicking onto "
+"a building.  This avoids the issue of setting waypoints or rally points onto "
+"an empty area, but then the result changing if a building is built there "
+"later."
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid ""
+"Allow typing longer chat messages (up to 1023) in the multiplayer lobby."
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid ""
+"Show a more understandable message when joining a multiplayer game with "
+"different config.txt settings, including the location of the file to change."
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid "v3.2.14 — 2026-10-13"
+msgstr ""
 
 #: src/ambition/version_details.cc
 msgid ""
