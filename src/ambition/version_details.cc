@@ -21,6 +21,11 @@ std::vector<VersionUpdates> getVersionDetails(
   {
     .identifier = IDENTIFIER_PREVIEW,
     .sections = {
+    },
+  },
+  {
+    .identifier = _("v3.2.16 — 2026-12-09"),
+    .sections = {
         {
         .heading = HEADING_FIXED,
         .items = {
