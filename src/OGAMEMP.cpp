@@ -4731,6 +4731,8 @@ int Game::mp_select_load_option(char *fileName)
 
 	InfoBox info_box;
 
+	Ambition::Lobby::initialiseChatMessaging(messageField);
+
 	// ###### begin Gilbert 24/10 #######//
 	vga_front.unlock_buf();
 	// ###### end Gilbert 24/10 #######//
@@ -5494,6 +5496,8 @@ int Game::mp_select_load_option(char *fileName)
 			Ambition::Control::delayFrame(SDL_GetTicks64() + 100);
 		}
 	}
+
+	Ambition::Lobby::deinitialiseChatMessaging();
 
 	// ###### begin Gilbert 24/10 #######//
 	if( !vga_front.buf_locked )

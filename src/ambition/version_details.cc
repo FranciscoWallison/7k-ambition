@@ -21,6 +21,12 @@ std::vector<VersionUpdates> getVersionDetails(
   {
     .identifier = IDENTIFIER_PREVIEW,
     .sections = {
+        {
+        .heading = HEADING_FIXED,
+        .items = {
+          _("Fixed a crash when loading multiplayer games."),
+        },
+      },
     },
   },
   {
