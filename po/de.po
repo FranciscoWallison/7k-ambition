@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 7kaa 2.14.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 18:29+1000\n"
+"POT-Creation-Date: 2026-12-09 19:49+1000\n"
 "PO-Revision-Date: 2026-08-22 08:39+0200\n"
 "Last-Translator: <toaster@hush.com>\n"
 "Language-Team: German\n"
@@ -721,6 +721,14 @@ msgstr "Entfernt"
 
 #: src/ambition/version_details.cc
 msgid "Preview Version -- not yet released"
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid "Fixed a crash when loading multiplayer games."
+msgstr ""
+
+#: src/ambition/version_details.cc
+msgid "v3.2.15 — 2026-12-07"
 msgstr ""
 
 #: src/ambition/version_details.cc
