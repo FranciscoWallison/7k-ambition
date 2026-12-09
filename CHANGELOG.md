@@ -10,6 +10,10 @@ speaking, considered to be the player's experience.
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed a crash when loading multiplayer games.
+
 
 ## [3.2.15] — 2026-12-07
 
