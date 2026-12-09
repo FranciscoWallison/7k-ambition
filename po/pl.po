@@ -3146,10 +3146,10 @@ msgstr "W wierszu polecenia dostępnych jest wiele opcji trybu uruchamiania."
 #: src/OGAMEMP.cpp:3119 src/OGAMEMP.cpp:3443 src/OGAMEMP.cpp:3446
 #: src/OGAMEMP.cpp:3449 src/OGAMEMP.cpp:3452 src/OGAMEMP.cpp:3455
 #: src/OGAMEMP.cpp:3458 src/OGAMEMP.cpp:3461 src/OGAMEMP.cpp:3509
-#: src/OGAMEMP.cpp:5004 src/OGAMEMP.cpp:5074 src/OGAMEMP.cpp:5275
-#: src/OGAMEMP.cpp:5278 src/OGAMEMP.cpp:5281 src/OGAMEMP.cpp:5284
-#: src/OGAMEMP.cpp:5287 src/OGAMEMP.cpp:5290 src/OGAMEMP.cpp:5293
-#: src/OGAMEMP.cpp:5341
+#: src/OGAMEMP.cpp:5006 src/OGAMEMP.cpp:5076 src/OGAMEMP.cpp:5277
+#: src/OGAMEMP.cpp:5280 src/OGAMEMP.cpp:5283 src/OGAMEMP.cpp:5286
+#: src/OGAMEMP.cpp:5289 src/OGAMEMP.cpp:5292 src/OGAMEMP.cpp:5295
+#: src/OGAMEMP.cpp:5343
 msgid "Ok"
 msgstr "Ok"
 
@@ -3719,53 +3719,53 @@ msgstr "Trwa rozłączanie, proszę czekać."
 msgid "Retrieving leaderboard"
 msgstr "Otrzymywanie tablicy wyników"
 
-#: src/OGAMEMP.cpp:2969 src/OGAMEMP.cpp:4922
+#: src/OGAMEMP.cpp:2969 src/OGAMEMP.cpp:4924
 msgid "?anonymous?"
 msgstr "?anonim?"
 
-#: src/OGAMEMP.cpp:3050 src/OGAMEMP.cpp:5004
+#: src/OGAMEMP.cpp:3050 src/OGAMEMP.cpp:5006
 msgid "The game host has disconnected."
 msgstr "Gospodarz gry rozłączył się."
 
-#: src/OGAMEMP.cpp:3119 src/OGAMEMP.cpp:5074
+#: src/OGAMEMP.cpp:3119 src/OGAMEMP.cpp:5076
 msgid "The game host has aborted the game."
 msgstr "Gospodarz gry usunął rozgrywkę."
 
-#: src/OGAMEMP.cpp:3443 src/OGAMEMP.cpp:5275
+#: src/OGAMEMP.cpp:3443 src/OGAMEMP.cpp:5277
 msgid "Your game version does not match the host's version."
 msgstr "Twoja wersja gry nie jest spójna z wersją gospodarza."
 
-#: src/OGAMEMP.cpp:3446 src/OGAMEMP.cpp:5278
+#: src/OGAMEMP.cpp:3446 src/OGAMEMP.cpp:5280
 msgid "The game you tried to join is currently full."
 msgstr "Rozgrywka z którą chcesz się połączyć jest aktualnie pełna."
 
-#: src/OGAMEMP.cpp:3449 src/OGAMEMP.cpp:5281
+#: src/OGAMEMP.cpp:3449 src/OGAMEMP.cpp:5283
 msgid "The host refused to authorize your connection."
 msgstr "Gospodarz nie zezwolił na autoryzację połączenia."
 
-#: src/OGAMEMP.cpp:3452 src/OGAMEMP.cpp:5284
+#: src/OGAMEMP.cpp:3452 src/OGAMEMP.cpp:5286
 msgid "You cannot join the game because the host is loading a save."
 msgstr "Nie możesz dołączyć ponieważ gospodarz ładuje zapis gry."
 
-#: src/OGAMEMP.cpp:3455 src/OGAMEMP.cpp:5287
+#: src/OGAMEMP.cpp:3455 src/OGAMEMP.cpp:5289
 msgid "You cannot join the game because the host is not loading a save."
 msgstr "Nie możesz dołączyć ponieważ gospodarz nie ładuje zapisu gry."
 
-#: src/OGAMEMP.cpp:3458 src/OGAMEMP.cpp:5290
+#: src/OGAMEMP.cpp:3458 src/OGAMEMP.cpp:5292
 msgid ""
 "You cannot join the game because the saved multiplayer game you selected is "
 "different."
 msgstr "Nie możesz dołączyć ponieważ ładowany zapis gry jest inny."
 
-#: src/OGAMEMP.cpp:3461 src/OGAMEMP.cpp:5293
+#: src/OGAMEMP.cpp:3461 src/OGAMEMP.cpp:5295
 msgid "The host refused the connection."
 msgstr "Gospodarz nie zezwolił na połączenie."
 
-#: src/OGAMEMP.cpp:3509 src/OGAMEMP.cpp:5341
+#: src/OGAMEMP.cpp:3509 src/OGAMEMP.cpp:5343
 msgid "The host is using a modified game which you are not running."
 msgstr "Gospodarz używa zmodyfikowanej wersji gry której ty nie używasz."
 
-#: src/OGAMEMP.cpp:4214 src/OGAMEMP.cpp:5696
+#: src/OGAMEMP.cpp:4214 src/OGAMEMP.cpp:5700
 msgid "Connection string from host is corrupted"
 msgstr "Połączenie z gospodarzem jest zakłucone"
 
@@ -3777,24 +3777,24 @@ msgstr "Nie można odebrać ziarna generatora od gospodarza"
 msgid "Cannot get game configuration information from the host"
 msgstr "Nie można odebrać informacji konfiguracyjnej od gospodarza"
 
-#: src/OGAMEMP.cpp:4233 src/OGAMEMP.cpp:5703
+#: src/OGAMEMP.cpp:4233 src/OGAMEMP.cpp:5707
 msgid "Cannot get kingdom information from the host"
 msgstr "Nie można odebrać informacji o królestwach od gospodarza"
 
-#: src/OGAMEMP.cpp:4239 src/OGAMEMP.cpp:5709
+#: src/OGAMEMP.cpp:4239 src/OGAMEMP.cpp:5713
 msgid "The host cannot recognize your machine."
 msgstr "Gospodarz nie rozpoznaje twojego urządzenia."
 
-#: src/OGAMEMP.cpp:4245 src/OGAMEMP.cpp:5715
+#: src/OGAMEMP.cpp:4245 src/OGAMEMP.cpp:5719
 msgid "Cannot receive important information from the host"
 msgstr "Nie można otrzymać ważnych informacji od gospodarza"
 
-#: src/OGAMEMP.cpp:4292 src/OGAMEMP.cpp:5755
+#: src/OGAMEMP.cpp:4292 src/OGAMEMP.cpp:5759
 msgid "Some player(s) encountered errors when initializing the game."
 msgstr ""
 "Część z graczy natrafiło na problemy w trakcie inicjalizacji rozgrywki."
 
-#: src/OGAMEMP.cpp:5431 src/OGAMEMP.cpp:5596
+#: src/OGAMEMP.cpp:5433 src/OGAMEMP.cpp:5600
 #, c-format
 msgid "This multiplayer saved game needs %d human player"
 msgid_plural "This multiplayer saved game needs %d human players"
@@ -3802,7 +3802,7 @@ msgstr[0] "Ten zapis rozgrywki wymaga %d ludzkiego gracza"
 msgstr[1] "Ten zapis rozgrywki wymaga %d ludzkich graczy"
 msgstr[2] "Ten zapis rozgrywki wymaga %d ludzkich graczy"
 
-#: src/OGAMEMP.cpp:5434 src/OGAMEMP.cpp:5599
+#: src/OGAMEMP.cpp:5436 src/OGAMEMP.cpp:5603
 #, c-format
 msgid "while now there is %d human player."
 msgid_plural "while now there are %d human players."
@@ -3810,11 +3810,11 @@ msgstr[0] "od teraz jest %d ludzki gracz."
 msgstr[1] "od teraz jest %d ludzkich graczy."
 msgstr[2] "od teraz jest %d ludzkich graczy."
 
-#: src/OGAMEMP.cpp:5437 src/OGAMEMP.cpp:5602
+#: src/OGAMEMP.cpp:5439 src/OGAMEMP.cpp:5606
 msgid "The game cannot start."
 msgstr "Gra nie może się rozpocząć."
 
-#: src/OGAMEMP.cpp:5662
+#: src/OGAMEMP.cpp:5666
 msgid "Incorrect kingdom information received from the host."
 msgstr "Niepoprawne informacje o królestwach otrzymane od gospodarza."
 

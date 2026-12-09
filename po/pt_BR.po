@@ -3142,10 +3142,10 @@ msgstr ""
 #: src/OGAMEMP.cpp:3119 src/OGAMEMP.cpp:3443 src/OGAMEMP.cpp:3446
 #: src/OGAMEMP.cpp:3449 src/OGAMEMP.cpp:3452 src/OGAMEMP.cpp:3455
 #: src/OGAMEMP.cpp:3458 src/OGAMEMP.cpp:3461 src/OGAMEMP.cpp:3509
-#: src/OGAMEMP.cpp:5004 src/OGAMEMP.cpp:5074 src/OGAMEMP.cpp:5275
-#: src/OGAMEMP.cpp:5278 src/OGAMEMP.cpp:5281 src/OGAMEMP.cpp:5284
-#: src/OGAMEMP.cpp:5287 src/OGAMEMP.cpp:5290 src/OGAMEMP.cpp:5293
-#: src/OGAMEMP.cpp:5341
+#: src/OGAMEMP.cpp:5006 src/OGAMEMP.cpp:5076 src/OGAMEMP.cpp:5277
+#: src/OGAMEMP.cpp:5280 src/OGAMEMP.cpp:5283 src/OGAMEMP.cpp:5286
+#: src/OGAMEMP.cpp:5289 src/OGAMEMP.cpp:5292 src/OGAMEMP.cpp:5295
+#: src/OGAMEMP.cpp:5343
 msgid "Ok"
 msgstr "Ok"
 
@@ -3754,43 +3754,43 @@ msgstr "Desconectando, por favor aguarde…"
 msgid "Retrieving leaderboard"
 msgstr "Recuperando quadro de pontuação"
 
-#: src/OGAMEMP.cpp:2969 src/OGAMEMP.cpp:4922
+#: src/OGAMEMP.cpp:2969 src/OGAMEMP.cpp:4924
 msgid "?anonymous?"
 msgstr "?Anônimo?"
 
-#: src/OGAMEMP.cpp:3050 src/OGAMEMP.cpp:5004
+#: src/OGAMEMP.cpp:3050 src/OGAMEMP.cpp:5006
 msgid "The game host has disconnected."
 msgstr "O host do jogo desconectou."
 
-#: src/OGAMEMP.cpp:3119 src/OGAMEMP.cpp:5074
+#: src/OGAMEMP.cpp:3119 src/OGAMEMP.cpp:5076
 msgid "The game host has aborted the game."
 msgstr "O host to jogo abortou a partida."
 
-#: src/OGAMEMP.cpp:3443 src/OGAMEMP.cpp:5275
+#: src/OGAMEMP.cpp:3443 src/OGAMEMP.cpp:5277
 msgid "Your game version does not match the host's version."
 msgstr "Sua versão do jogo não é a mesma que a do host."
 
-#: src/OGAMEMP.cpp:3446 src/OGAMEMP.cpp:5278
+#: src/OGAMEMP.cpp:3446 src/OGAMEMP.cpp:5280
 msgid "The game you tried to join is currently full."
 msgstr "O jogo que você tentou ingressar esta cheio."
 
-#: src/OGAMEMP.cpp:3449 src/OGAMEMP.cpp:5281
+#: src/OGAMEMP.cpp:3449 src/OGAMEMP.cpp:5283
 msgid "The host refused to authorize your connection."
 msgstr "I host não autorizou sua conexão."
 
-#: src/OGAMEMP.cpp:3452 src/OGAMEMP.cpp:5284
+#: src/OGAMEMP.cpp:3452 src/OGAMEMP.cpp:5286
 msgid "You cannot join the game because the host is loading a save."
 msgstr ""
 "Você não pode ingressar a partida pois o host está carregando um arquivo "
 "salvo."
 
-#: src/OGAMEMP.cpp:3455 src/OGAMEMP.cpp:5287
+#: src/OGAMEMP.cpp:3455 src/OGAMEMP.cpp:5289
 msgid "You cannot join the game because the host is not loading a save."
 msgstr ""
 "Você não pode ingressar a partida pois o host não está carregando um arquivo "
 "salvo."
 
-#: src/OGAMEMP.cpp:3458 src/OGAMEMP.cpp:5290
+#: src/OGAMEMP.cpp:3458 src/OGAMEMP.cpp:5292
 msgid ""
 "You cannot join the game because the saved multiplayer game you selected is "
 "different."
@@ -3798,15 +3798,15 @@ msgstr ""
 "Você não pode ingressar a partida pois o arquivo de jogo multi-jogador que "
 "você selecionou é diferente."
 
-#: src/OGAMEMP.cpp:3461 src/OGAMEMP.cpp:5293
+#: src/OGAMEMP.cpp:3461 src/OGAMEMP.cpp:5295
 msgid "The host refused the connection."
 msgstr "O host recusou a conexão."
 
-#: src/OGAMEMP.cpp:3509 src/OGAMEMP.cpp:5341
+#: src/OGAMEMP.cpp:3509 src/OGAMEMP.cpp:5343
 msgid "The host is using a modified game which you are not running."
 msgstr ""
 
-#: src/OGAMEMP.cpp:4214 src/OGAMEMP.cpp:5696
+#: src/OGAMEMP.cpp:4214 src/OGAMEMP.cpp:5700
 msgid "Connection string from host is corrupted"
 msgstr "A linha de conexão do host está corrompida"
 
@@ -3820,24 +3820,24 @@ msgstr "Não foi possível obter uma semente aleatória do host."
 msgid "Cannot get game configuration information from the host"
 msgstr "Não foi possível obter do host a configuração da partida."
 
-#: src/OGAMEMP.cpp:4233 src/OGAMEMP.cpp:5703
+#: src/OGAMEMP.cpp:4233 src/OGAMEMP.cpp:5707
 #, fuzzy
 msgid "Cannot get kingdom information from the host"
 msgstr "Não foi possível obter do host informações do reino."
 
-#: src/OGAMEMP.cpp:4239 src/OGAMEMP.cpp:5709
+#: src/OGAMEMP.cpp:4239 src/OGAMEMP.cpp:5713
 msgid "The host cannot recognize your machine."
 msgstr "O host não pode reconhecer seu computador."
 
-#: src/OGAMEMP.cpp:4245 src/OGAMEMP.cpp:5715
+#: src/OGAMEMP.cpp:4245 src/OGAMEMP.cpp:5719
 msgid "Cannot receive important information from the host"
 msgstr "Não foi possível receber do host informações importantes"
 
-#: src/OGAMEMP.cpp:4292 src/OGAMEMP.cpp:5755
+#: src/OGAMEMP.cpp:4292 src/OGAMEMP.cpp:5759
 msgid "Some player(s) encountered errors when initializing the game."
 msgstr "Alguns jogadores encontraram problemas na inicialização do jogo."
 
-#: src/OGAMEMP.cpp:5431 src/OGAMEMP.cpp:5596
+#: src/OGAMEMP.cpp:5433 src/OGAMEMP.cpp:5600
 #, fuzzy, c-format
 msgid "This multiplayer saved game needs %d human player"
 msgid_plural "This multiplayer saved game needs %d human players"
@@ -3848,19 +3848,19 @@ msgstr[1] ""
 "Esta arquivo de partida com múltiplos jogadores necessita %d jogadores "
 "humanos enquanto no momento apenas %d jogadores existem."
 
-#: src/OGAMEMP.cpp:5434 src/OGAMEMP.cpp:5599
+#: src/OGAMEMP.cpp:5436 src/OGAMEMP.cpp:5603
 #, c-format
 msgid "while now there is %d human player."
 msgid_plural "while now there are %d human players."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/OGAMEMP.cpp:5437 src/OGAMEMP.cpp:5602
+#: src/OGAMEMP.cpp:5439 src/OGAMEMP.cpp:5606
 #, fuzzy
 msgid "The game cannot start."
 msgstr " Este jogo não foi salvo."
 
-#: src/OGAMEMP.cpp:5662
+#: src/OGAMEMP.cpp:5666
 msgid "Incorrect kingdom information received from the host."
 msgstr "O host recebeu informações incorretas sobre o reino."
 

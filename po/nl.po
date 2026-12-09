@@ -3144,10 +3144,10 @@ msgstr ""
 #: src/OGAMEMP.cpp:3119 src/OGAMEMP.cpp:3443 src/OGAMEMP.cpp:3446
 #: src/OGAMEMP.cpp:3449 src/OGAMEMP.cpp:3452 src/OGAMEMP.cpp:3455
 #: src/OGAMEMP.cpp:3458 src/OGAMEMP.cpp:3461 src/OGAMEMP.cpp:3509
-#: src/OGAMEMP.cpp:5004 src/OGAMEMP.cpp:5074 src/OGAMEMP.cpp:5275
-#: src/OGAMEMP.cpp:5278 src/OGAMEMP.cpp:5281 src/OGAMEMP.cpp:5284
-#: src/OGAMEMP.cpp:5287 src/OGAMEMP.cpp:5290 src/OGAMEMP.cpp:5293
-#: src/OGAMEMP.cpp:5341
+#: src/OGAMEMP.cpp:5006 src/OGAMEMP.cpp:5076 src/OGAMEMP.cpp:5277
+#: src/OGAMEMP.cpp:5280 src/OGAMEMP.cpp:5283 src/OGAMEMP.cpp:5286
+#: src/OGAMEMP.cpp:5289 src/OGAMEMP.cpp:5292 src/OGAMEMP.cpp:5295
+#: src/OGAMEMP.cpp:5343
 msgid "Ok"
 msgstr "Ok"
 
@@ -3708,53 +3708,53 @@ msgstr ""
 msgid "Retrieving leaderboard"
 msgstr ""
 
-#: src/OGAMEMP.cpp:2969 src/OGAMEMP.cpp:4922
+#: src/OGAMEMP.cpp:2969 src/OGAMEMP.cpp:4924
 msgid "?anonymous?"
 msgstr ""
 
-#: src/OGAMEMP.cpp:3050 src/OGAMEMP.cpp:5004
+#: src/OGAMEMP.cpp:3050 src/OGAMEMP.cpp:5006
 msgid "The game host has disconnected."
 msgstr ""
 
-#: src/OGAMEMP.cpp:3119 src/OGAMEMP.cpp:5074
+#: src/OGAMEMP.cpp:3119 src/OGAMEMP.cpp:5076
 msgid "The game host has aborted the game."
 msgstr ""
 
-#: src/OGAMEMP.cpp:3443 src/OGAMEMP.cpp:5275
+#: src/OGAMEMP.cpp:3443 src/OGAMEMP.cpp:5277
 msgid "Your game version does not match the host's version."
 msgstr ""
 
-#: src/OGAMEMP.cpp:3446 src/OGAMEMP.cpp:5278
+#: src/OGAMEMP.cpp:3446 src/OGAMEMP.cpp:5280
 msgid "The game you tried to join is currently full."
 msgstr ""
 
-#: src/OGAMEMP.cpp:3449 src/OGAMEMP.cpp:5281
+#: src/OGAMEMP.cpp:3449 src/OGAMEMP.cpp:5283
 msgid "The host refused to authorize your connection."
 msgstr ""
 
-#: src/OGAMEMP.cpp:3452 src/OGAMEMP.cpp:5284
+#: src/OGAMEMP.cpp:3452 src/OGAMEMP.cpp:5286
 msgid "You cannot join the game because the host is loading a save."
 msgstr ""
 
-#: src/OGAMEMP.cpp:3455 src/OGAMEMP.cpp:5287
+#: src/OGAMEMP.cpp:3455 src/OGAMEMP.cpp:5289
 msgid "You cannot join the game because the host is not loading a save."
 msgstr ""
 
-#: src/OGAMEMP.cpp:3458 src/OGAMEMP.cpp:5290
+#: src/OGAMEMP.cpp:3458 src/OGAMEMP.cpp:5292
 msgid ""
 "You cannot join the game because the saved multiplayer game you selected is "
 "different."
 msgstr ""
 
-#: src/OGAMEMP.cpp:3461 src/OGAMEMP.cpp:5293
+#: src/OGAMEMP.cpp:3461 src/OGAMEMP.cpp:5295
 msgid "The host refused the connection."
 msgstr ""
 
-#: src/OGAMEMP.cpp:3509 src/OGAMEMP.cpp:5341
+#: src/OGAMEMP.cpp:3509 src/OGAMEMP.cpp:5343
 msgid "The host is using a modified game which you are not running."
 msgstr ""
 
-#: src/OGAMEMP.cpp:4214 src/OGAMEMP.cpp:5696
+#: src/OGAMEMP.cpp:4214 src/OGAMEMP.cpp:5700
 msgid "Connection string from host is corrupted"
 msgstr ""
 
@@ -3766,41 +3766,41 @@ msgstr ""
 msgid "Cannot get game configuration information from the host"
 msgstr ""
 
-#: src/OGAMEMP.cpp:4233 src/OGAMEMP.cpp:5703
+#: src/OGAMEMP.cpp:4233 src/OGAMEMP.cpp:5707
 msgid "Cannot get kingdom information from the host"
 msgstr ""
 
-#: src/OGAMEMP.cpp:4239 src/OGAMEMP.cpp:5709
+#: src/OGAMEMP.cpp:4239 src/OGAMEMP.cpp:5713
 msgid "The host cannot recognize your machine."
 msgstr ""
 
-#: src/OGAMEMP.cpp:4245 src/OGAMEMP.cpp:5715
+#: src/OGAMEMP.cpp:4245 src/OGAMEMP.cpp:5719
 msgid "Cannot receive important information from the host"
 msgstr ""
 
-#: src/OGAMEMP.cpp:4292 src/OGAMEMP.cpp:5755
+#: src/OGAMEMP.cpp:4292 src/OGAMEMP.cpp:5759
 msgid "Some player(s) encountered errors when initializing the game."
 msgstr ""
 
-#: src/OGAMEMP.cpp:5431 src/OGAMEMP.cpp:5596
+#: src/OGAMEMP.cpp:5433 src/OGAMEMP.cpp:5600
 #, c-format
 msgid "This multiplayer saved game needs %d human player"
 msgid_plural "This multiplayer saved game needs %d human players"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/OGAMEMP.cpp:5434 src/OGAMEMP.cpp:5599
+#: src/OGAMEMP.cpp:5436 src/OGAMEMP.cpp:5603
 #, c-format
 msgid "while now there is %d human player."
 msgid_plural "while now there are %d human players."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/OGAMEMP.cpp:5437 src/OGAMEMP.cpp:5602
+#: src/OGAMEMP.cpp:5439 src/OGAMEMP.cpp:5606
 msgid "The game cannot start."
 msgstr ""
 
-#: src/OGAMEMP.cpp:5662
+#: src/OGAMEMP.cpp:5666
 msgid "Incorrect kingdom information received from the host."
 msgstr ""
 
